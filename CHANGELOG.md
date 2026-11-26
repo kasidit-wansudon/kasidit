@@ -4,6 +4,21 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.18.0] — 2026-11-26
+
+### Added
+
+- **`/kasi-delegate` — multi-model delegation.** Claude stays the planner and reviewer; execution goes to **GPT** (OpenAI Codex CLI, `codex exec`) or **Gemini** (Google Antigravity CLI, `agy -p`) through `scripts/kasi_delegate.sh`. Modes: `write` (edits inside the workdir only, shell blocked — Claude runs tests), `read` (answers / reviews), `image` (image generation; Gemini's output is fetched from Antigravity's brain dir into the workdir), and engine `both` for side-by-side comparisons. `--dangerously-skip-permissions` / `--dangerously-bypass-approvals-and-sandbox` are never passed.
+- **Global share settings.** `center/config.json` → `"delegate": {enabled, strategy, share{claude,gpt,gemini}}`, set with `kasi_delegate.sh config set claude=N gpt=N gemini=N` (must total 100); per-project override via `.kasidit/config.json`. **Default off** — delegation sends code to third parties, so it is opt-in (`config on`).
+- **Strategy `auto` (default) vs `random`.** `auto`: shares are a soft target over time; Claude decides per sub-task between claude / gpt / gemini / **skip** using fixed rules (Claude keeps architecture, hard bugs, secrets and personal/business data, prod config, sub-20-line edits). `random`: weighted pick per task (images never pick Claude).
+- **Usage log + `stats`.** GPT/Gemini runs append to `center/logs/delegate.jsonl` automatically; Claude-done and skipped tasks via `log`. `stats [days]` prints actual split vs target.
+- Command count 27 → 28. Plugin/marketplace descriptions corrected to 28 commands / 8 hooks.
+
+### Notes
+
+- Verified 2026-11-26 on macOS: agy 1.5.18 (Gemini 4 Hydrogen) and codex-cli 0.166.0 (GPT-6) — write mode and image mode on both; Gemini's image quota ran out after 3 images in a day and the script reported `GEMINI_IMAGE=NOT_FOUND` as designed.
+- Gemini CLI personal sign-in now fails with "no longer supported for Gemini Code Assist for individuals"; use Antigravity CLI.
+
 ## [0.17.0] — 2026-10-13
 
 ### Added

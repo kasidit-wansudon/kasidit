@@ -46,7 +46,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 - **87.5% valid fix rate on a SWE-bench Lite sample** (56/300 tasks, strict PASS 60.7%, v0.7.4)
 - Production-tested on a **288K-line legacy PHP codebase**
-- 8 runtime hooks. 27 slash commands. 8 specialist agents. 18 default checklists. 11 core rules — all enforced, not aspirational.
+- 8 runtime hooks. 28 slash commands. 8 specialist agents. 18 default checklists. 11 core rules — all enforced, not aspirational.
 
 ### Head-to-head benchmark (v0.17, 2026-11)
 
@@ -64,7 +64,8 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 ## What you get
 
-- **27 slash commands** — `/kasi-review · security · fix · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main`
+- **28 slash commands** — `/kasi-review · security · fix · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · delegate · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main`
+- **Multi-model delegation (`/kasi-delegate`)** — Claude plans and reviews; GPT (Codex CLI) and Gemini (Antigravity CLI) execute, sandboxed. Global share settings (e.g. Claude 40 / GPT 30 / Gemini 30) with an `auto` strategy where Claude picks who does each sub-task — or skips delegation that round
 - **`/kasi` mode command** — pick intensity: `off / router / lite / full / ultra`
 - **8 specialist agents** — `architect-planner`, `audit-specialist` (`--focus=quality|security|perf`), `bug-hunter`, `deep-researcher`, `legacy-specialist`, `migration-specialist`, `refactor-surgeon`, `test-writer`
 - **8 runtime hooks** — prompt classifier, confidence-label verifier, backend-save recorder, update + drift check, pinned-rules injector + reply-language check + long-work status nudge
@@ -73,6 +74,32 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 - **Gravity** — two-tier knowledge: Centerlite hub + per-project Dcenterlite, with promote / pull / sync
 - **18 default checklists** — security · code-review · perf · backend across PHP / Node / Python / Go, plus domain checklists (money / datetime / locale) selected by what the mission touches
 - **Tier-aware rules** — tighter discipline on Haiku, full framework on Opus
+
+## Multi-model delegation (v0.18)
+
+Keep talking to Claude; let Claude command GPT and Gemini.
+
+```
+you    ─▶ Claude: plan + split into sub-tasks
+             ├─ claude  ─▶ architecture, hard bugs, secrets / data, tiny edits
+             ├─ gpt     ─▶ codex exec   (spec'd code, images)
+             ├─ gemini  ─▶ agy -p       (UI polish, broad reading, 2nd opinion)
+             └─ skip    ─▶ small / urgent / sensitive round: Claude does it all
+          Claude: review diff + run tests ─▶ report to you
+```
+
+```bash
+S=~/.claude/skills/kasidit/scripts/kasi_delegate.sh
+$S config on                                  # off by default: code leaves your machine
+$S config set claude=40 gpt=30 gemini=30      # global, must total 100
+$S config strategy auto                       # Claude decides; shares are a soft target
+$S stats                                      # actual split vs target
+$S both image ./out prompt.txt dog            # same prompt to GPT + Gemini, compare
+```
+
+- **Sandboxed:** engines may edit files in the workdir only — no shell. Claude runs the tests. `--dangerously-*` flags are never used.
+- **Settings:** global in `center/config.json` → `delegate`; per project in `.kasidit/config.json`.
+- **One-time setup:** `curl -fsSL https://antigravity.google/cli/install.sh | bash && agy` (Google sign-in) and `codex login` (ChatGPT). The old Gemini CLI no longer accepts personal Google sign-in.
 
 ## Quick taste
 

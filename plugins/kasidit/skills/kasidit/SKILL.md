@@ -5,7 +5,7 @@ description: Mindful AI coding discipline framework. Activate ONLY when user inv
 
 # Kasidit — Mindful AI Coding Framework
 
-**Framework version: v0.17.0** (2026-10-13 — `/kasi-diagram`: soft bridge to Archify, selectable diagram language). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
+**Framework version: v0.18.0** (2026-11-26 — `/kasi-delegate`: Claude plans and reviews, GPT (Codex CLI) and Gemini (Antigravity CLI) execute, global share settings with an auto strategy). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
 
 ## Router Mode (default)
 
@@ -84,6 +84,7 @@ Router itself never writes code or reads source files beyond `.kasidit/` index f
 - Cross-session/cross-project memory, patterns, or the running mission index → `references/gravity.md` (สารบัญ System, Gravity Pattern, Global Prompt Log).
 - UI mockup, visual design, or CSS/layout work → `references/ui.md` (UI Override Mode, Claude Design Integration).
 - Interactive architecture / sequence / data-flow diagram → `/kasi-diagram` (soft bridge to Archify; text diagram if not installed).
+- User wants GPT / Gemini / Codex / Antigravity to do the work, or delegation is enabled in `center/config.json` → `/kasi-delegate` (Claude plans + reviews; others execute).
 
 Domain checklists (money / datetime / locale) live in `defaults/checklists/correctness-*.md` — see `references/full.md` § CHECKLISTS/ for the selection rule.
 
