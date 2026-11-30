@@ -28,6 +28,7 @@ die() { echo "kasi-delegate: $*" >&2; exit 2; }
 #   kasi_delegate.sh config set claude=40 gpt=30 gemini=30      (must add up to 100)
 #   kasi_delegate.sh config on|off
 #   kasi_delegate.sh config strategy auto|random                 (auto = Claude decides per task)
+#   kasi_delegate.sh config modes image                          (only these modes may be delegated)
 #   kasi_delegate.sh pick <write|read|image> [workdir]           -> auto | claude | gpt | gemini
 #   kasi_delegate.sh log <claude|gpt|gemini|skip> <mode> [note]  (record who did a task)
 #   kasi_delegate.sh stats [days]                                (actual split vs target, default 7 days)
@@ -38,7 +39,7 @@ delegate_cfg() {  # $1 = action, rest = args
   python3 -I - "$CENTER_CFG" "$DELEGATE_LOG" "$@" <<'PY'
 import json, os, sys, random, datetime
 cfg_path, log_path, action, args = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
-DEFAULT = {"enabled": False, "strategy": "auto", "share": {"claude": 40, "gpt": 30, "gemini": 30}}
+DEFAULT = {"enabled": False, "strategy": "auto", "modes": ["image"], "share": {"claude": 0, "gpt": 70, "gemini": 30}}
 
 def load(p):
     try:
@@ -66,6 +67,7 @@ if action == "show":
     print(f"source: {src}")
     print(f"enabled: {d.get('enabled', True)}")
     print(f"strategy: {d.get('strategy', 'random')}")
+    print(f"modes:    {', '.join(d.get('modes', ['image']))}  (other modes -> claude)")
     for k in ("claude", "gpt", "gemini"):
         print(f"{k:7s} {s.get(k, 0):3d}%  " + "#" * (s.get(k, 0) // 5))
 elif action == "set":
@@ -84,6 +86,13 @@ elif action in ("on", "off"):
     c = load(cfg_path); d = c.get("delegate") or json.loads(json.dumps(DEFAULT))
     d["enabled"] = action == "on"; c["delegate"] = d; save(c)
     print("delegate enabled:", d["enabled"])
+elif action == "modes":
+    ok = ("write", "read", "image")
+    if not args or any(a not in ok for a in args):
+        sys.exit("use: config modes <write|read|image> ...   e.g. config modes image")
+    c = load(cfg_path); d = c.get("delegate") or json.loads(json.dumps(DEFAULT))
+    d["modes"] = list(dict.fromkeys(args)); c["delegate"] = d; save(c)
+    print("modes:", ", ".join(d["modes"]))
 elif action == "strategy":
     if not args or args[0] not in ("auto", "random"):
         sys.exit("use: config strategy auto|random")
@@ -127,6 +136,8 @@ elif action == "pick":
     d, _ = effective(args[1] if len(args) > 1 else None)
     if not d.get("enabled", True):
         print("claude"); sys.exit(0)
+    if mode not in d.get("modes", ["image"]):
+        print("claude"); sys.exit(0)  # this mode is not delegated: Claude does it
     if d.get("strategy", "random") == "auto":
         print("auto"); sys.exit(0)
     s = {k: max(0, int(v)) for k, v in d.get("share", {}).items()}

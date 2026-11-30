@@ -4,6 +4,12 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.18.1] — 2026-11-30
+
+### Changed
+
+- **`/kasi-delegate` is image-only by default.** New `modes` setting (`config modes <write|read|image> ...`) decides which modes may leave Claude at all; default `["image"]` with shares gpt 70 / gemini 30. `pick write|read` returns `claude`, so Claude writes all code, reads, reviews and plans itself, and GPT/Gemini only render images. `config modes write read image` restores 0.18.0 behaviour. `config show` prints the active modes.
+
 ## [0.18.0] — 2026-11-26
 
 ### Added

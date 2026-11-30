@@ -91,12 +91,14 @@ you    ─▶ Claude: plan + split into sub-tasks
 ```bash
 S=~/.claude/skills/kasidit/scripts/kasi_delegate.sh
 $S config on                                  # off by default: code leaves your machine
-$S config set claude=40 gpt=30 gemini=30      # global, must total 100
+$S config modes image                         # default: only images leave Claude
+$S config set claude=0 gpt=70 gemini=30       # global, must total 100
 $S config strategy auto                       # Claude decides; shares are a soft target
 $S stats                                      # actual split vs target
 $S both image ./out prompt.txt dog            # same prompt to GPT + Gemini, compare
 ```
 
+- **Image-only by default (v0.18.1):** Claude writes all code and reviews itself; GPT/Gemini render images. `config modes write read image` turns on code delegation too.
 - **Sandboxed:** engines may edit files in the workdir only — no shell. Claude runs the tests. `--dangerously-*` flags are never used.
 - **Settings:** global in `center/config.json` → `delegate`; per project in `.kasidit/config.json`.
 - **One-time setup:** `curl -fsSL https://antigravity.google/cli/install.sh | bash && agy` (Google sign-in) and `codex login` (ChatGPT). The old Gemini CLI no longer accepts personal Google sign-in.

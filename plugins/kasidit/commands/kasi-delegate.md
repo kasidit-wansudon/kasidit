@@ -12,6 +12,7 @@ Claude stays the one the user talks to. Claude **plans**, hands execution to **G
 | `/kasi-delegate config set claude=40 gpt=30 gemini=30` | set the global shares (must total 100) |
 | `/kasi-delegate config on` / `off` | enable / disable delegation (default **off** — it sends code to third parties) |
 | `/kasi-delegate config strategy auto\|random` | `auto` = Claude decides per sub-task (default); `random` = weighted pick |
+| `/kasi-delegate config modes image` | which modes may leave Claude at all (default **image** only; `write read image` = full delegation) |
 | `/kasi-delegate stats [days]` | actual split vs target |
 | `/kasi-delegate <task>` | run a mission in delegate mode |
 
@@ -20,7 +21,7 @@ Claude stays the one the user talks to. Claude **plans**, hands execution to **G
 ```bash
 S=~/.claude/skills/kasidit/scripts/kasi_delegate.sh
 $S <gpt|gemini|both> <write|read|image> <workdir> <prompt-file|-> [image-basename]
-$S config show [workdir] | config set k=N ... | config on|off | config strategy auto|random
+$S config show [workdir] | config set k=N ... | config on|off | config strategy auto|random | config modes image
 $S pick <write|read|image> [workdir]      # auto | claude | gpt | gemini
 $S log <claude|gpt|gemini|skip> <mode> [note]
 $S stats [days]
@@ -32,7 +33,9 @@ $S stats [days]
 - `both` — same prompt to both engines in parallel, for comparisons.
 - Runs take minutes: use a long Bash timeout (≥ 600000 ms) or run in the background.
 
-**Settings:** global in `~/.claude/skills/kasidit/center/config.json` → `"delegate": {enabled, strategy, share{claude,gpt,gemini}}`. A project overrides with a `"delegate"` key in `.kasidit/config.json`. Usage log: `center/logs/delegate.jsonl` (GPT/Gemini runs log themselves; log Claude-done and skipped tasks with `log`).
+**Default (v0.18.1): image-only.** `modes` defaults to `["image"]` with shares gpt 70 / gemini 30: Claude writes all code, reads, reviews and plans itself, and `pick write|read` always returns `claude`. Only image rendering is delegated. Widen with `config modes write read image` (then the strategy rules below apply to code too). An explicit engine from the user ("let GPT write this") still overrides for that task.
+
+**Settings:** global in `~/.claude/skills/kasidit/center/config.json` → `"delegate": {enabled, strategy, modes, share{claude,gpt,gemini}}`. A project overrides with a `"delegate"` key in `.kasidit/config.json`. Usage log: `center/logs/delegate.jsonl` (GPT/Gemini runs log themselves; log Claude-done and skipped tasks with `log`).
 
 **Strategy `auto`** — shares are a soft target over time, not a per-task rule. Per sub-task choose **claude**, **gpt**, **gemini** or **skip**:
 

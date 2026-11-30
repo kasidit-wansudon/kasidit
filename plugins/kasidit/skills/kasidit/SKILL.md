@@ -5,7 +5,7 @@ description: Mindful AI coding discipline framework. Activate ONLY when user inv
 
 # Kasidit — Mindful AI Coding Framework
 
-**Framework version: v0.18.0** (2026-11-26 — `/kasi-delegate`: Claude plans and reviews, GPT (Codex CLI) and Gemini (Antigravity CLI) execute, global share settings with an auto strategy). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
+**Framework version: v0.18.1** (2026-11-30 — `/kasi-delegate` defaults to image-only: Claude does all code, reading and review itself; GPT (Codex CLI) / Gemini (Antigravity CLI) only render images unless `modes` is widened). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
 
 ## Router Mode (default)
 
