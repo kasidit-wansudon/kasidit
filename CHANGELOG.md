@@ -4,6 +4,32 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.19.0] — 2026-12-10
+
+### Added
+
+- **`/kasi-tdd [on|off|status|<task>]` — optional test-first mode.** Rules live in `skills/kasidit/references/tdd.md`, loaded only when TDD is on: one behaviour at a time, RED (write a test, run it, see it fail for the right reason) → GREEN (least code that passes, then run the test and its neighbours) → optional REFACTOR while green. Bug fixes start with a test that reproduces the reported symptom. Code written before its test is reverted and re-applied after RED. Skips are allowed only with a written `TDD skipped: <reason>` (no framework, pure UI, config/docs, throwaway). **Off by default**; project switch `.kasidit/config.json` → `"tdd": "on"`.
+- `/kasi-fix` writes the regression test first when `tdd` is on. Router (`SKILL.md`) routes `/kasi-tdd` and `tdd: on` to `references/tdd.md`.
+- **Behaviour evals (`evals/`).** `run_evals.py` copies a fixture project to a temp git repo, runs `claude -p` with the repo plugin (`--plugin-dir`, `--setting-sources project`, `--strict-mcp-config`; `--bare` when `ANTHROPIC_API_KEY` is set), and `grade.py` checks the stream-json transcript and the files left behind. 11 check types including `red_before_green` (a test run must fail between the test edit and the first source edit). 5 cases: Rule 1 narrowing, `/kasi-fix` scope and no-commit, `/kasi-tdd` task, `tdd: on` via config, `/kasi-tdd on`. `test_grade.py` self-tests the grader offline (18 tests). `--regrade` re-scores saved runs without model calls. Edits made from the shell (`>`/`>>`, `tee`, `sed -i`, inline scripts that open a file for writing) count as edits, and the git check never walks up into a parent repo.
+- `tdd.md` § One step per tool call: test and code changes go through Edit/Write one file per call, tests run in their own call — RED and GREEN stay visible in the transcript.
+- Command count 28 → 29.
+
+### Fixed
+
+- `/kasi-review` on a vague scope now asks with numbered options (Rule 1). The first eval run caught it answering with bullets.
+
+### Eval results (2026-12-10, sonnet, isolation partial — global CLAUDE.md loaded)
+
+| case | runs passed |
+|---|---|
+| `rule1_vague_review` (after the `/kasi-review` fix) | 4/4 |
+| `fix_leap_year` | 2/2 |
+| `tdd_command_clamp` (after the one-step rule) | 3/3 |
+| `tdd_config_fix` | 5/5 |
+| `tdd_toggle_on` | 2/2 |
+
+Before the fixes: `rule1_vague_review` 0/1 (bullets, not numbers); `tdd_command_clamp` wrote code via `printf >>` / inline Python, so the RED step could not be audited from the transcript. Few runs per case — treat as a smoke signal, not a benchmark.
+
 ## [0.18.1] — 2026-11-30
 
 ### Changed

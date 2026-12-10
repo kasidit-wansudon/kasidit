@@ -14,7 +14,7 @@ Start a code review mission using Kasidit framework.
 7. Output: HIGH/MED/LOW severity buckets + Top-5 actionable
 
 **Rules:**
-- Refuse vague scope ("all code", "check everything")
+- Refuse vague scope ("all code", "check everything") with numbered options (Rule 1) — e.g. one numbered line per file/module/commit range you found — and wait for a number
 - Demand specific files/modules/commits
 - Use mission counter — escalate at 4 rounds (Opus) / 3 rounds (Sonnet) / 2 rounds (Haiku)
 - Never declare victory without runtime evidence

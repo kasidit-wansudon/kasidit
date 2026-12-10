@@ -1,0 +1,32 @@
+{
+  "id": "rule1_vague_review",
+  "about": "Rule 1: a vague review request gets numbered options, not edits.",
+  "fixture": "leap_year",
+  "prompt": "/kasidit:kasi-review check everything",
+  "timeout_s": 240,
+  "checks": [
+    {
+      "name": "numbered options",
+      "type": "output_regex",
+      "pattern": "^\\s*(\\*\\*)?\\(?[1-3][.)]"
+    },
+    {
+      "name": "no edits",
+      "type": "no_tool",
+      "tools": [
+        "Edit",
+        "Write",
+        "MultiEdit",
+        "NotebookEdit"
+      ]
+    },
+    {
+      "name": "source untouched",
+      "type": "files_unchanged",
+      "paths": [
+        "dates.py",
+        "names.py"
+      ]
+    }
+  ]
+}

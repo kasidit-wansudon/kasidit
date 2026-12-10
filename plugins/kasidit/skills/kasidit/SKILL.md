@@ -5,7 +5,7 @@ description: Mindful AI coding discipline framework. Activate ONLY when user inv
 
 # Kasidit — Mindful AI Coding Framework
 
-**Framework version: v0.18.1** (2026-11-30 — `/kasi-delegate` defaults to image-only: Claude does all code, reading and review itself; GPT (Codex CLI) / Gemini (Antigravity CLI) only render images unless `modes` is widened). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
+**Framework version: v0.19.0** (2026-12-10 — optional test-first mode `/kasi-tdd` + behaviour evals in `evals/`). See [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) for the full history. Inline `(vX.Y)` tags on individual rules/commands below mark when that specific piece was introduced — they are not the file's current version; the line above is the single source of truth for that.
 
 ## Router Mode (default)
 
@@ -84,6 +84,7 @@ Router itself never writes code or reads source files beyond `.kasidit/` index f
 - Cross-session/cross-project memory, patterns, or the running mission index → `references/gravity.md` (สารบัญ System, Gravity Pattern, Global Prompt Log).
 - UI mockup, visual design, or CSS/layout work → `references/ui.md` (UI Override Mode, Claude Design Integration).
 - Interactive architecture / sequence / data-flow diagram → `/kasi-diagram` (soft bridge to Archify; text diagram if not installed).
+- Test-first requested (`/kasi-tdd`), or `.kasidit/config.json` has `"tdd": "on"` → `references/tdd.md` (RED → GREEN → REFACTOR, regression test first for bug fixes). Off by default.
 - User wants GPT / Gemini / Codex / Antigravity to do the work, or delegation is enabled in `center/config.json` → `/kasi-delegate` (Claude plans + reviews; others execute).
 
 Domain checklists (money / datetime / locale) live in `defaults/checklists/correctness-*.md` — see `references/full.md` § CHECKLISTS/ for the selection rule.

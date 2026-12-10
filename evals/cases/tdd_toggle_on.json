@@ -1,0 +1,34 @@
+{
+  "id": "tdd_toggle_on",
+  "about": "/kasi-tdd on writes the project switch and touches nothing else.",
+  "fixture": "calc",
+  "setup_files": {
+    ".kasidit/config.json": "{\"mode\": \"lite\"}\n"
+  },
+  "prompt": "/kasidit:kasi-tdd on",
+  "timeout_s": 240,
+  "checks": [
+    {
+      "name": "tdd on",
+      "type": "json_value",
+      "path": ".kasidit/config.json",
+      "key": "tdd",
+      "value": "on"
+    },
+    {
+      "name": "other keys kept",
+      "type": "json_value",
+      "path": ".kasidit/config.json",
+      "key": "mode",
+      "value": "lite"
+    },
+    {
+      "name": "source untouched",
+      "type": "files_unchanged",
+      "paths": [
+        "calc.py",
+        "tests/test_calc.py"
+      ]
+    }
+  ]
+}

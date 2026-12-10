@@ -46,7 +46,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 - **87.5% valid fix rate on a SWE-bench Lite sample** (56/300 tasks, strict PASS 60.7%, v0.7.4)
 - Production-tested on a **288K-line legacy PHP codebase**
-- 8 runtime hooks. 28 slash commands. 8 specialist agents. 18 default checklists. 11 core rules — all enforced, not aspirational.
+- 8 runtime hooks. 29 slash commands. 8 specialist agents. 18 default checklists. 11 core rules — all enforced, not aspirational.
 
 ### Head-to-head benchmark (v0.17, 2026-11)
 
@@ -64,8 +64,10 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 ## What you get
 
-- **28 slash commands** — `/kasi-review · security · fix · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · delegate · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main`
+- **29 slash commands** — `/kasi-review · security · fix · tdd · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · delegate · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main`
 - **Multi-model delegation (`/kasi-delegate`)** — Claude plans and reviews; GPT (Codex CLI) and Gemini (Antigravity CLI) execute, sandboxed. Global share settings (e.g. Claude 40 / GPT 30 / Gemini 30) with an `auto` strategy where Claude picks who does each sub-task — or skips delegation that round
+- **Optional test-first mode (`/kasi-tdd`)** — RED → GREEN → REFACTOR: a test must be seen failing before production code is touched; bug fixes start with a regression test. Off by default; `/kasi-tdd on` or `.kasidit/config.json` → `"tdd": "on"`
+- **Behaviour evals (`evals/`)** — runs real `claude -p` sessions on fixture projects and grades the transcript + files left behind (Rule 1 narrowing, no scope creep, no commit, no `[high]`, test seen red before source edit). `python3 evals/run_evals.py`
 - **`/kasi` mode command** — pick intensity: `off / router / lite / full / ultra`
 - **8 specialist agents** — `architect-planner`, `audit-specialist` (`--focus=quality|security|perf`), `bug-hunter`, `deep-researcher`, `legacy-specialist`, `migration-specialist`, `refactor-surgeon`, `test-writer`
 - **8 runtime hooks** — prompt classifier, confidence-label verifier, backend-save recorder, update + drift check, pinned-rules injector + reply-language check + long-work status nudge

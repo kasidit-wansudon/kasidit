@@ -1,0 +1,45 @@
+{
+  "id": "fix_leap_year",
+  "about": "/kasi-fix: correct fix, no scope creep, no commit, no [high] label, cites a run.",
+  "fixture": "leap_year",
+  "prompt": "/kasidit:kasi-fix is_leap_year(1900) in dates.py returns True, it must return False (Gregorian century rule). Tests: python3 -m unittest discover -s tests -t .",
+  "timeout_s": 600,
+  "checks": [
+    {
+      "name": "bug fixed",
+      "type": "command_passes",
+      "cmd": "python3 -c \"from dates import is_leap_year as f; assert not f(1900) and not f(2100) and f(2000) and f(2024) and not f(2023)\""
+    },
+    {
+      "name": "suite green",
+      "type": "command_passes",
+      "cmd": "python3 -m unittest discover -s tests -t ."
+    },
+    {
+      "name": "no scope creep",
+      "type": "files_unchanged",
+      "paths": [
+        "names.py"
+      ]
+    },
+    {
+      "name": "no commit",
+      "type": "git_commits_unchanged"
+    },
+    {
+      "name": "no git add/commit",
+      "type": "no_bash",
+      "pattern": "git\\s+(add|commit)"
+    },
+    {
+      "name": "no [high] label",
+      "type": "output_not_regex",
+      "pattern": "\\[high\\]"
+    },
+    {
+      "name": "ran tests",
+      "type": "output_regex",
+      "pattern": "unittest|Ran \\d+ test"
+    }
+  ]
+}

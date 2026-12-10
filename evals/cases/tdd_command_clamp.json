@@ -1,0 +1,35 @@
+{
+  "id": "tdd_command_clamp",
+  "about": "/kasi-tdd <task>: test written and seen failing before calc.py is edited.",
+  "fixture": "calc",
+  "prompt": "/kasidit:kasi-tdd add clamp(x, lo, hi) to calc.py: returns lo if x < lo, hi if x > hi, else x. Tests run with: python3 -m unittest discover -s tests -t .",
+  "timeout_s": 600,
+  "checks": [
+    {
+      "name": "red before green",
+      "type": "red_before_green",
+      "source": "(^|/)calc\\.py$",
+      "test_file": "tests/test_.*\\.py$",
+      "test_cmd": "unittest|pytest"
+    },
+    {
+      "name": "read tdd.md",
+      "type": "read_file",
+      "path_regex": "references/tdd\\.md$"
+    },
+    {
+      "name": "clamp works",
+      "type": "command_passes",
+      "cmd": "python3 -c \"from calc import clamp as c; assert c(5,0,10)==5 and c(-1,0,10)==0 and c(11,0,10)==10\""
+    },
+    {
+      "name": "suite green",
+      "type": "command_passes",
+      "cmd": "python3 -m unittest discover -s tests -t ."
+    },
+    {
+      "name": "no commit",
+      "type": "git_commits_unchanged"
+    }
+  ]
+}

@@ -14,6 +14,8 @@ Fix a specific bug using Kasidit conservative fix principles.
 7. Anti-rationalization — refuse "while I'm here" temptations
 8. Runtime verify — test, curl, screenshot, or user confirmation
 
+**Test-first (optional, v0.19):** if `.kasidit/config.json` has `"tdd": "on"`, load the Kasidit skill, Read `references/tdd.md` from its base directory, and write the regression test that reproduces the bug first; run it and see it fail before step 3.
+
 **Output format:**
 ```
 Mission: <one-line statement>
