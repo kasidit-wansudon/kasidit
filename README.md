@@ -1,7 +1,7 @@
 # Kasidit
 
 > **Stop fighting your AI. Give it discipline instead.**
-> Mindful AI coding framework for Claude Code. Works the same on Opus, Sonnet, **and Haiku**.
+> Mindful AI coding framework for Claude Code and [Codex CLI](#use-with-codex).
 
 [![release](https://img.shields.io/github/v/release/kasidit-wansudon/kasidit?style=flat-square&color=f59e0b)](https://github.com/kasidit-wansudon/kasidit/releases)
 [![stars](https://img.shields.io/github/stars/kasidit-wansudon/kasidit?style=flat-square&color=fbbf24)](https://github.com/kasidit-wansudon/kasidit/stargazers)
@@ -24,7 +24,7 @@ These aren't model bugs. They're **discipline gaps** — AI lacks a grounded bas
 
 The fix is not a bigger model. The fix is **scaffolding**: checklists, confidence labels, tier-aware rules, runtime verification, mission-driven scope.
 
-## Why it's the best
+## Claude Code features
 
 | | Most prompt frameworks | Kasidit |
 |---|---|---|
@@ -153,7 +153,36 @@ allow_scripts: chinese      # optional — let Chinese file names through
 
 **Honest limits:** re-sending a rule makes the AI *see* it every turn — it does not *force* compliance. Only the reply-language check is enforced, because only that can be checked by code. Keep `## Always` short: it costs tokens on every prompt (hard cap 1,200 characters).
 
-## Install
+## Use with Codex
+
+Tested with Codex CLI 0.166.0 on macOS. From a full checkout with Python 3.9+ and Bash, run the following commands. The first install also needs Rust and Cargo when `~/.claude/hooks/kasi-log` is missing.
+
+```bash
+bash plugins/kasidit/install-codex.sh --dry-run
+bash plugins/kasidit/install-codex.sh
+codex
+```
+
+Open `/skills` to find Kasidit. Use `$kasidit review my current diff` or `$kasidit fix <symptom>`. The other tasks are `ui`, `struc`, `main` and `status`. These are [skill instructions](./codex/kasidit/references/commands.md). Claude slash commands are not registered in Codex.
+
+Open [`/hooks`](https://developers.openai.com/codex/hooks) to inspect and trust the four Kasidit entries, then start a session. The skill works independently. Hooks run across projects even when the skill is not selected.
+
+| Event | Behavior after trust |
+|---|---|
+| SessionStart | Load pinned rules, onboarding and five recent feedback entries. |
+| UserPromptSubmit | Run the shared router, inject Always and matching UI or structure checklists, and log the prompt locally. |
+| PostToolUse | Suggest a progress update after a long stretch of tool calls. |
+| Stop | Check forbidden writing systems once, flag unsupported verification claims and record explicit Kasidit markers. Latin text is allowed. |
+
+**Privacy.** The Rust logger stores prompt text, project paths and session IDs in the shared `~/.claude/skills/kasidit/center/logs/`. Matching complaints also go to `feedback.jsonl` and can appear in other sessions. Keep secrets out of prompts. Set `KASIDIT_NO_LOG=1` before launching Codex to skip prompt logging and feedback recall. This leaves explicit Stop records enabled. Control each event in `/hooks`.
+
+Rerun the installer to update. It installs the skill in `~/.agents/skills/kasidit`, copies runtime files to `$CODEX_HOME/hooks/kasidit`, merges `hooks.json` and backs up replaced files in `$CODEX_HOME/backups/kasidit` (default home `~/.codex`). It seeds missing shared checklists and main.md. Existing copies stay unchanged. Review changed hooks again. Claude settings are untouched.
+
+**Limits.** The adapter uses the active turn in the last 8 MiB of a local Codex rollout. Missing or incomplete transcripts limit command evidence and status reminders. Checklist injection guides the model and does not guarantee compliance. Specialist agent definitions, Claude Design, automatic update and drift checks are not ported.
+
+Other unported commands are `/kasi` and these `/kasi-` suffixes — acknowledge, backend, cascade, delegate, deploy, devopt, diagram, docs, graph, init, knowledge-list, multi, promote, pull, review-deploy, scaffold, search, security, sync, tdd, team and wiki-sync.
+
+## Install for Claude Code
 
 ```bash
 # In Claude Code
@@ -175,7 +204,7 @@ bash plugins/kasidit/install-thclaws.sh
 
 ~85% feature parity (4/5 hooks adapted to thClaws events; full SKILL.md + 25 commands + 8 agents + 18 checklists). See [docs/thclaws-setup.md](./docs/thclaws-setup.md) for hook event mapping and limitations.
 
-## Update
+## Update Claude Code
 
 Already installed? Pull the latest release:
 
@@ -197,7 +226,7 @@ Then re-run `bash plugins/kasidit/install.sh` (idempotent — safe to run again)
 
 (Full 11 rules + framework live in [SKILL.md](./plugins/kasidit/skills/kasidit/SKILL.md).)
 
-## Honesty
+## Claude Code enforcement
 
 The 11 core rules and Master Orchestrator are **prompt-level conventions** — the AI self-applies them. The 8 runtime hooks (`kasi-route.py`, `kasi-verify.py`, `kasi-record.py`, `kasi-update-check.sh`, `kasi-drift-check.sh`, `kasi-main.py`, `kasi-main-check.py`) are **harness-enforced** and run regardless of what the model decides.
 

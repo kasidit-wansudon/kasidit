@@ -4,6 +4,15 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.22.0] — 2026-12-15
+
+### Added
+
+- Codex CLI skill with fix, review, UI, structure, pinned rules and status tasks.
+- Repeatable Codex installer with a dry run, backups and shared checklist seeding.
+- Four opt-in Codex hook events for pinned context, Rust feedback logging, progress reminders, reply checks and verification. Review them with `/hooks`.
+- Isolated installer and adapter tests using Codex 0.166 rollout shapes.
+
 ## [0.21.2] — 2026-12-15
 
 ### Changed
