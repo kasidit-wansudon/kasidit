@@ -1,4 +1,0 @@
-interface:
-  display_name: "Kasidit"
-  short_description: "Scope changes, review code, and verify runtime behavior"
-  default_prompt: "Use $kasidit to review my current changes and verify the highest-impact findings."
