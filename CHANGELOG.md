@@ -4,6 +4,13 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.21.0] — 2026-12-15
+
+### Added
+
+- **Structure sense checklist (`defaults/checklists/structure-sense.md`).** 14 rules from Google eng-practices, The Twelve-Factor App and feature-vs-layer guidance: match the existing project first; size the structure to the app (simple layers under 5 features, feature folders with colocated tests above); when to make a component (used ≥2 places, owns behavior, design-system piece, clear unit >~80 lines) and when not to (single-use small markup, class-only wrappers, pass-through wrappers, "maybe reuse later", boolean-prop sprawl); thin handlers, services for rules, one data layer; validate at the boundary and handle errors in one place; config in env with `.env.example`; small files and no speculative abstractions; money in minor units, UTC; locked deps; dev/test/build scripts and a short README; tests that fail when logic breaks; proof = tree + run + tests.
+- `kasi-route.py` prints it as `[kasidit structure-sense]` on build / create / scaffold / structure / restructure prompts (and Thai สร้าง, ทำแอป, ทำระบบ, โครงสร้าง).
+
 ## [0.20.1] — 2026-12-15
 
 ### Changed

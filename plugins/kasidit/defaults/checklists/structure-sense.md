@@ -1,0 +1,15 @@
+# Structure sense — check when building or reorganizing code (sources: Google eng-practices "what to look for", The Twelve-Factor App, feature-vs-layer folder guidance)
+- Existing project first: match its folder layout, naming, framework and starter/template; never introduce a second pattern. New project: start from the user's starter if one exists.
+- Size the structure to the app: small (<5 features) = simple layers (routes/, services/, db/, public/); ≥5 features = feature folders (features/<name>/{routes,service,repo,ui,tests}) with shared code in lib/. Do not build for scale that is not there.
+- Colocate: a feature's code, styles and tests live together; one public entry per module (index), no reaching into another feature's internals.
+- Component = used in ≥2 places, OR owns state/behavior (stepper, dialog, sheet, search), OR is a design-system piece (Button, Input, Chip, Badge, Toast, Dropdown), OR is a clear unit >~80 lines (CartLine, PayDialog). Shared ones in components/, feature-only ones inside the feature.
+- NOT a component: used once and <~30 lines (inline it), a div that only adds a class (use the class), a page section nobody else uses (keep in the page), a wrapper that only forwards props, a "might reuse later" piece (wait for the 2nd use), anything needing many boolean props to cover cases (split into 2 or inline).
+- Thin edges: HTTP handlers/controllers only parse input, call a service, shape the response. Business rules live in services (pure where possible); data access in one repo/db layer.
+- Validate input at the boundary (schema), handle errors in one place (error middleware / boundary), never swallow errors; return consistent error shape.
+- Config = anything that varies per deploy → environment variables, read once in config module; commit .env.example, never secrets or real .env.
+- Small units: files ≲300 lines, functions do one thing; names readable in one second; no dead code, no commented-out blocks, no speculative abstractions or unused options (Google: avoid over-engineering).
+- Money/time/locale: integer minor units or decimal lib for money, store UTC, format at the edge.
+- Dependencies declared and locked (package.json + lockfile); no global installs required; no new library when a few lines do.
+- Scripts: one command each for dev, test, lint/format, build; README has run + test + env steps in ≤10 lines.
+- Tests: at least the core business rules have unit tests that FAIL when the logic breaks; run them before saying done.
+- Proof: show the tree (≤2 levels), run the app and the tests, list what was run and what was not.

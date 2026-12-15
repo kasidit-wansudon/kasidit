@@ -65,6 +65,10 @@ UI_RE = re.compile(r"\b(ui|ux|css|layout|grid|button|page|screen|mobile|responsi
                    r"|ปุ่ม|หน้าจอ|หน้าเว็บ|ดีไซน์|ฟอนต์|ไอคอน|เลย์เอาต์|สีปุ่ม|สีพื้น", re.I)
 
 
+BUILD_RE = re.compile(r"\b(build|create|scaffold|new (app|project|service|api|feature)|structure|architecture|restructure|reorgani[sz]e|boilerplate|starter|set ?up)\b"
+                      r"|สร้าง|ทำแอป|ทำเว็บ|ทำระบบ|โครงสร้าง|ขึ้นโปรเจกต์", re.I)
+
+
 def classify(msg: str) -> Tuple[str, str]:
     m = msg.lower()
     for kw, (kind, mode) in KEYWORDS.items():
@@ -130,6 +134,13 @@ def main():
         ck = os.path.expanduser("~/.claude/skills/kasidit/center/checklists/ui-sense.md")
         if os.path.exists(ck):
             print("[kasidit ui-sense]")
+            print(open(ck, encoding="utf-8").read().strip())
+
+    # Build / scaffold / restructure prompts get the structure-sense checklist.
+    if "<task-notification>" not in msg and BUILD_RE.search(msg):
+        ck = os.path.expanduser("~/.claude/skills/kasidit/center/checklists/structure-sense.md")
+        if os.path.exists(ck):
+            print("[kasidit structure-sense]")
             print(open(ck, encoding="utf-8").read().strip())
 
     # Pinned rules ride on every prompt, classified or not — they fade otherwise.
