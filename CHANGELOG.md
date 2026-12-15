@@ -4,6 +4,12 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.21.1] — 2026-12-15
+
+### Changed
+
+- **`ui-sense.md` default look.** When there is no ref and no existing design, build in the Lovable/shadcn style: rounded-xl white cards, hairline borders, soft shadows, subtle gradient background, polished app bar with brand mark, pill chips with counts, item tiles with image or emoji on a category tint, hover lift and short transitions, success toast, quick-action buttons; one violet/indigo accent with zinc/slate neutrals unless the brand says otherwise. An existing design or ref always wins.
+
 ## [0.21.0] — 2026-12-15
 
 ### Added
