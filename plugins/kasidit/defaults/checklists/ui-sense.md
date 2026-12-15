@@ -10,6 +10,8 @@
 - One primary button per view/group; others secondary/ghost; destructive = red + confirm.
 - Frequent tasks one tap away; rare actions behind menus (progressive disclosure). Predictable places: cart/total always visible (sidebar on desktop, sticky bottom bar on mobile).
 - Every state exists: loading, empty (text + action), error (message + retry), disabled, hover, focus-visible.
+- Overlays vs sticky bars: open every sheet/dialog/drawer/toast at 375px and confirm its total and primary action are fully visible — a sticky bar or header must never cover them (put the sheet above the bar or hide the bar while open).
+- Container fits content: never cap the form/content narrower than its card (half-empty card); constrain the card/container itself and center it. Check every tab/page (not just the main one) at 375, ~768 and 1280.
 - No layout shift: clicks, loads and re-renders keep scrollY; update in place, never re-render the whole page for a local change.
 - Speed: interaction feedback <100 ms; flag >200 ms (measure).
 - Touch: targets ≥44px — a whole tappable card counts; do not add big buttons just to hit the number. No horizontal scroll; test 375px and ≥1280px; use compact layout on phone, full layout on tablet/desktop.

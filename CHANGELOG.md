@@ -4,6 +4,12 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.21.2] — 2026-12-15
+
+### Changed
+
+- **`ui-sense.md`: two rules from real bugs.** Overlays vs sticky bars — open every sheet, dialog, drawer and toast at 375px and confirm its total and primary action are fully visible (sheet sits above the sticky bar, or the bar hides while open). Container fits content — never cap a form narrower than its card; constrain and center the card itself, and check every tab/page at 375, ~768 and 1280.
+
 ## [0.21.1] — 2026-12-15
 
 ### Changed
