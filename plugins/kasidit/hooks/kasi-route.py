@@ -61,6 +61,10 @@ KEYWORDS = {
 }
 
 
+UI_RE = re.compile(r"\b(ui|ux|css|layout|grid|button|page|screen|mobile|responsive|design|modal|scroll|dropdown|select|table|form|picker|toast|menu|tabs?|card|style|theme|icon|font|color|colour)\b"
+                   r"|ปุ่ม|หน้าจอ|หน้าเว็บ|ดีไซน์|ฟอนต์|ไอคอน|เลย์เอาต์|สีปุ่ม|สีพื้น", re.I)
+
+
 def classify(msg: str) -> Tuple[str, str]:
     m = msg.lower()
     for kw, (kind, mode) in KEYWORDS.items():
@@ -120,6 +124,13 @@ def main():
 
     if line:
         print(line)
+
+    # UI prompts get the UI-sense checklist, whatever kind won the classify race.
+    if "<task-notification>" not in msg and (kind == "ui" or UI_RE.search(msg)):
+        ck = os.path.expanduser("~/.claude/skills/kasidit/center/checklists/ui-sense.md")
+        if os.path.exists(ck):
+            print("[kasidit ui-sense]")
+            print(open(ck, encoding="utf-8").read().strip())
 
     # Pinned rules ride on every prompt, classified or not — they fade otherwise.
     cwd = payload.get("cwd")

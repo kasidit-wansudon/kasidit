@@ -4,6 +4,14 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.20.0] — 2026-12-15
+
+### Added
+
+- **UI sense checklist (`defaults/checklists/ui-sense.md`).** 15 checkable rules drawn from NN/G, Refactoring UI, Ant Design and Shopify/Square/MS Dynamics POS guidance: density fits the job (POS/dashboard dense, mobile POS grid ≥2 columns, whole card tappable), hierarchy by size + weight + color with the key number most prominent, one accent color, no card-in-card, progressive disclosure, cart/total always visible (sticky bottom bar on mobile), every state, no layout shift, 44px targets where a whole card counts, borrow a single component from a framework spec when no ref exists, and proof = screenshots placed next to a real product of the same kind (metrics passing is not enough).
+- `kasi-route.py` prints the checklist as `[kasidit ui-sense]` on UI prompts (kind `ui` or UI words such as button, layout, dropdown, modal, ปุ่ม, หน้าจอ), skipping `<task-notification>` payloads.
+- **`tools/kasi_log` — tiny Rust logger** (`kasi-log`, ~370 KB, <10 ms). `prompt` (UserPromptSubmit) appends every prompt to `center/logs/YYYY-MM-DD.jsonl` and complaint-like prompts to `center/feedback.jsonl`; `recent [n]` (SessionStart) prints the latest complaints as context; `stats` counts complaints per day. Build with `cargo build --release`, copy to `~/.claude/hooks/kasi-log`.
+
 ## [0.19.0] — 2026-12-10
 
 ### Added
