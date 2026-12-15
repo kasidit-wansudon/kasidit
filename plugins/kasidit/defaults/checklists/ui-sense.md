@@ -1,7 +1,9 @@
 # UI sense — check before handing over any UI (sources: NN/G, Refactoring UI, Ant Design, Shopify/Square/MS Dynamics POS)
 - Density fits the job: POS/dashboard/table/back-office = dense and glanceable (many items per screen, tight spacing is OK); forms/landing = airy. POS on mobile: product grid ≥2 columns, whole card tappable.
 - Hierarchy by size + weight + color together; the key number (price, total, status) is the most prominent thing. Emphasize by de-emphasizing competitors (muted grey for meta), not by making everything bold.
-- One accent/brand color used for primary action + key numbers; a solid header or app bar anchors the screen. No card inside card; no grey-on-grey pages.
+- Color system (Ant Design colors spec, 60-30-10): ONE accent scale, use shade ~6 for primary action + key numbers + active state only; ONE neutral family (gray OR slate, never mixed) = 70–90% of the screen for bg/text/borders; 4 semantic colors (success/warning/error/info) only for status, never decoration. A solid header/app bar anchors the screen. No card inside card; no grey-on-grey pages.
+- Domain color coding (Square POS): categories/types get a light tint or edge stripe from a fixed per-category map, always with the category name (never color alone); function buttons (discount, refund) keep one standard color each.
+- Contrast check covers every text/bg pair incl. disabled buttons, chips, badges and white-on-accent (≥4.5:1; ≥3:1 only for ≥18.66px or bold ≥14px).
 - Spacing on a 4/8 scale (4,8,12,16,24,32); same gap between same-level items. Start dense for data screens, airy for content screens.
 - Max 4–5 font sizes; body 14–16px; never font-weight <400.
 - One primary button per view/group; others secondary/ghost; destructive = red + confirm.
@@ -12,5 +14,5 @@
 - Touch: targets ≥44px — a whole tappable card counts; do not add big buttons just to hit the number. No horizontal scroll; test 375px and ≥1280px; use compact layout on phone, full layout on tablet/desktop.
 - No ref for a component (dropdown, date picker, modal, table, toast…) → copy THAT component from a framework spec (Ant Design default; Vant for mobile Vue; shadcn for React). Borrow only that component; no whole library unless already used. Ref given → ref wins.
 - Text: no leftover other-language strings; long text ellipsis + title; numbers right-aligned, tabular.
-- Contrast WCAG AA 4.5:1; never color alone for meaning.
+- Never color alone for meaning.
 - Proof: screenshot desktop + mobile AND put it next to a real product of the same kind (e.g. Square/Shopify/Loyverse POS, Linear, Stripe dashboard). If ours looks emptier, greyer or shows less than the real one → not done. Metrics passing is not enough.

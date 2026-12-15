@@ -4,6 +4,12 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.20.1] — 2026-12-15
+
+### Changed
+
+- **`ui-sense.md` color rules** (Ant Design colors spec, 60-30-10, Square POS): one accent scale (shade ~6) only for primary action, key numbers and active state; one neutral family (gray or slate, never mixed) at 70–90% of the screen; four semantic colors for status only; per-category tint or edge stripe from a fixed map, always with the category name; contrast check covers every pair including disabled buttons, chips, badges and white-on-accent (no opacity-based disabled states).
+
 ## [0.20.0] — 2026-12-15
 
 ### Added
