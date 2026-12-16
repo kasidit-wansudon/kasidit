@@ -4,6 +4,20 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.22.1] — 2026-12-16
+
+### Fixed
+
+- Isolate Codex prompt logs and feedback recall by Git checkout or working directory.
+- Ignore Markdown examples and invalid record markers. Skip corrupt routing history without losing pinned instructions or checklists.
+- Match complete verification commands and distinguish failed or unknown Codex execution results.
+- Deduplicate repeated records while retaining distinct turns in routing history.
+- Skip verification when the active transcript is unavailable. Language checks and marker recording still run.
+
+### Added
+
+- `install-codex.sh --uninstall` supports preview, backups and repeated removal. It preserves edited files, shared data and unrelated hooks.
+
 ## [0.22.0] — 2026-12-15
 
 ### Added

@@ -121,7 +121,7 @@ log "copying hooks → $HOOKS_DIR"
 #                           transcript-equivalent field before trusting output.
 # kasi-route.py           → SKIPPED (no UserPromptSubmit equivalent)
 # kasi-log.sh / kasi-log.py → SKIPPED (no UserPromptSubmit equivalent)
-THCLAWS_HOOKS="kasi-update-check.sh kasi-drift-check.sh kasi-verify.py kasi-record.py kasi_transcript.py"
+THCLAWS_HOOKS="kasi-update-check.sh kasi-drift-check.sh kasi-verify.py kasi-record.py kasi_transcript.py kasi_records.py"
 for name in $THCLAWS_HOOKS; do
   src="$PLUGIN_ROOT/hooks/$name"
   [ -e "$src" ] || continue

@@ -205,8 +205,8 @@ def test_route_reads_history():
     try:
         # Isolated center — seed 4 bug-fix pass records from scratch.
         payload = stop_payload_for(center, "[kasidit-log] kind=bug-fix mode=lite turns=2 outcome=pass")
-        for _ in range(4):
-            run(center, "kasi-record.py", payload)
+        for turn in range(4):
+            run(center, "kasi-record.py", dict(payload, turn_id=str(turn)))
         _, out = run(center, "kasi-route.py", {"prompt": "fix the bug in login"})
         assert_contains("route reads history after >=3 records", out, "history=")
     finally:
@@ -223,8 +223,8 @@ def test_e2e_record_then_route_recommends_from_history():
         # Prompt "UI overflow on card layout" classifies as kind=ui (first
         # matching keyword in kasidit-route.KEYWORDS), mode=lite.
         record_payload = stop_payload_for(center, "[kasidit-log] kind=ui mode=lite turns=1 outcome=pass")
-        for _ in range(4):
-            code, _ = run(center, "kasi-record.py", record_payload)
+        for turn in range(4):
+            code, _ = run(center, "kasi-record.py", dict(record_payload, turn_id=str(turn)))
             if code != 0:
                 FAIL.append(f"FAIL [e2e record step] — non-zero exit: {code}")
                 return

@@ -63,36 +63,43 @@ LABEL_RE = re.compile(r"(?:^|\s)\[(high|medium|low|unsure|unverified|assumed|unk
 # Rule 11 (v4): `[high]` is retired as a bare self-grade. A claim only counts
 # as verified when it cites the command that verified it — `verified: <cmd>`.
 # This hook checks that <cmd> was actually run as a Bash tool call this turn.
-VERIFIED_RE = re.compile(r"verified:\s*`?([^`\n]+?)`?\s*(?:\n|$)", re.IGNORECASE)
+VERIFIED_RE = re.compile(r"\bverified:[ \t]*(?:`([^`\n]+)`|([^`\n]+))", re.IGNORECASE)
 
 
 def extract_labels(text: str) -> List[Tuple[str, str]]:
     return [(m.group(1).lower(), m.group(2)) for m in LABEL_RE.finditer(text)]
 
 
-def bash_commands_run(tool_events: List[dict]) -> List[str]:
-    out = []
-    for e in tool_events:
-        name = e.get("tool_name") or e.get("name") or ""
-        if name == "Bash":
-            cmd = (e.get("tool_input") or e.get("input") or {}).get("command") or ""
-            if cmd:
-                out.append(cmd)
-    return out
-
-
-def check_verified_citations(text: str, tool_events: List[dict]) -> List[str]:
-    """Return citations claimed via `verified: <cmd>` that don't match any
-    Bash call actually made this turn — an unbacked verification claim."""
-    ran = bash_commands_run(tool_events)
-    unbacked = []
-    for m in VERIFIED_RE.finditer(text):
-        claim = m.group(1).strip().rstrip(".,;")
-        if not claim:
+def check_verified_citations(text: str, tool_events: List[dict]) -> dict:
+    """Check whole commands. Codex also supplies the execution result."""
+    commands = {}
+    for event in tool_events:
+        if (event.get("tool_name") or event.get("name")) != "Bash":
             continue
-        if not any(claim in cmd or cmd in claim for cmd in ran):
-            unbacked.append(claim)
-    return unbacked
+        data = event.get("tool_input") or event.get("input") or {}
+        cmd = (data.get("command") or "").strip()
+        if cmd:
+            commands[cmd] = data  # The latest attempt determines the result.
+
+    issues = {"unbacked": [], "failed": [], "unknown": []}
+    for match in VERIFIED_RE.finditer(text):
+        quoted, plain = match.groups()
+        claim = (quoted or plain).strip()
+        data = commands.get(claim)
+        if data is None and plain and claim.endswith(" passes"):
+            # Older Claude reports append a prose verdict after the command.
+            legacy = commands.get(claim[:-7])
+            if legacy and "status" not in legacy and "exit_code" not in legacy:
+                data = legacy
+        if data is None:
+            issues["unbacked"].append(claim)
+        elif "status" in data or "exit_code" in data:
+            status, code = data.get("status"), data.get("exit_code")
+            if status == "failed" or (type(code) is int and code != 0):
+                issues["failed"].append(claim)
+            elif status != "completed" or type(code) is not int:
+                issues["unknown"].append(claim)
+    return issues
 
 
 def files_touched_by_tools(tool_events: List[dict]) -> set:
@@ -132,10 +139,13 @@ def main():
     if master_warn:
         print(master_warn)
 
-    unbacked = check_verified_citations(text, tool_events)
-    if unbacked:
-        print(f"[kasidit-verify] unbacked verification claim — cited `verified: ...` "
-              f"but no matching Bash call this turn: {', '.join(unbacked[:5])}")
+    issues = check_verified_citations(text, tool_events)
+    if issues["unbacked"]:
+        print("[kasidit-verify] unbacked verification claim — no matching Bash call this turn: "
+              + ", ".join(issues["unbacked"][:5]))
+    for result in ("failed", "unknown"):
+        if issues[result]:
+            print(f"[kasidit-verify] command result {result}: " + ", ".join(issues[result][:5]))
 
     labels = extract_labels(text)
     high_claims = [(lab, tgt) for lab, tgt in labels if lab == "high"]

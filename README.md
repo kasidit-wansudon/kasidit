@@ -169,14 +169,27 @@ Open [`/hooks`](https://developers.openai.com/codex/hooks) to inspect and trust 
 
 | Event | Behavior after trust |
 |---|---|
-| SessionStart | Load pinned rules, onboarding and five recent feedback entries. |
+| SessionStart | Load pinned rules, onboarding and up to five recent feedback entries from this project. |
 | UserPromptSubmit | Run the shared router, inject Always and matching UI or structure checklists, and log the prompt locally. |
 | PostToolUse | Suggest a progress update after a long stretch of tool calls. |
 | Stop | Check forbidden writing systems once, flag unsupported verification claims and record explicit Kasidit markers. Latin text is allowed. |
 
-**Privacy.** The Rust logger stores prompt text, project paths and session IDs in the shared `~/.claude/skills/kasidit/center/logs/`. Matching complaints also go to `feedback.jsonl` and can appear in other sessions. Keep secrets out of prompts. Set `KASIDIT_NO_LOG=1` before launching Codex to skip prompt logging and feedback recall. This leaves explicit Stop records enabled. Control each event in `/hooks`.
+**Privacy.** From v0.22.1, Codex stores prompt text, project paths and session IDs under `~/.claude/skills/kasidit/center/projects/<hash>/logs/`. Each project has its own `feedback.jsonl`. The key is the SHA-256 hash of the resolved Git checkout path or, outside Git, the working directory. The hash separates history and provides no encryption. Codex leaves older global logs and feedback in place and skips them during recall. Shared rules, checklists and explicit Stop records retain their existing scopes.
+
+Keep secrets out of prompts. Set `KASIDIT_NO_LOG=1` before launching Codex to skip prompt logging and feedback recall. This leaves explicit Stop records enabled. Control each event in `/hooks`.
+
+**Verification and records.** Cite the exact command, for example `verified: npm test`. A matching Codex execution needs a completed status and exit code zero. Failed and unknown outcomes get separate warnings. If turn evidence is unavailable, the adapter skips verification and still checks language and records explicit markers. Put marker examples in fenced code blocks. Only standalone, valid markers are recorded. Repeated logs count once per turn when a turn ID is available.
 
 Rerun the installer to update. It installs the skill in `~/.agents/skills/kasidit`, copies runtime files to `$CODEX_HOME/hooks/kasidit`, merges `hooks.json` and backs up replaced files in `$CODEX_HOME/backups/kasidit` (default home `~/.codex`). It seeds missing shared checklists and main.md. Existing copies stay unchanged. Review changed hooks again. Claude settings are untouched.
+
+To remove the Codex integration, run these commands from the checkout matching your installed version.
+
+```bash
+bash plugins/kasidit/install-codex.sh --uninstall --dry-run
+bash plugins/kasidit/install-codex.sh --uninstall
+```
+
+The uninstaller backs up and removes unchanged skill and runtime files and unregisters Kasidit handlers. Locally edited files remain in place. Other hooks, Codex trust settings, the shared center, prompt history and the Rust logger are preserved.
 
 **Limits.** The adapter uses the active turn in the last 8 MiB of a local Codex rollout. Missing or incomplete transcripts limit command evidence and status reminders. Checklist injection guides the model and does not guarantee compliance. Specialist agent definitions, Claude Design, automatic update and drift checks are not ported.
 

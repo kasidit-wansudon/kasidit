@@ -23,6 +23,8 @@ from pathlib import Path
 from collections import defaultdict
 from typing import List, Optional, Tuple
 
+from kasi_records import records, valid_route
+
 try:
     from kasi_mainfile import load_always, reply_language
 except ImportError:  # helper not installed yet — routing must still work
@@ -78,19 +80,11 @@ def classify(msg: str) -> Tuple[str, str]:
 
 
 def load_memory() -> List[dict]:
-    if not MEM_FILE.exists():
+    try:
+        with MEM_FILE.open("rb") as f:
+            return [row for row in records(f) if valid_route(row)]
+    except OSError:
         return []
-    out = []
-    with MEM_FILE.open() as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                out.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-    return out
 
 
 def shortest_successful_mode(kind: str, records: List[dict]) -> Optional[dict]:

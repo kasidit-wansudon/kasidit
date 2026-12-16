@@ -3,7 +3,7 @@
 kasi-record.py — Stop hook
 
 Reads `transcript_path` from the Stop payload and reconstructs the current
-turn's assistant text via kasi_transcript.load_current_turn() — the payload
+turn's assistant text via kasi_transcript.read_turn() — the payload
 itself carries no `assistant_text` field (see P0-1 audit, 2026-08-02).
 
 Incremental backend save. AI emits tiny structured lines at mission end or
@@ -31,6 +31,8 @@ Storage:
 
 from __future__ import annotations
 
+import fcntl
+import hashlib
 import json
 import os
 import re
@@ -40,7 +42,8 @@ from pathlib import Path
 from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kasi_transcript import load_current_turn  # noqa: E402
+from kasi_records import records, valid_route
+from kasi_transcript import read_turn  # noqa: E402
 
 CENTER = Path(os.environ.get("KASIDIT_CENTER",
     os.path.expanduser("~/.claude/skills/kasidit/center")))
@@ -59,44 +62,75 @@ def _log_error(hook: str, exc: Exception) -> None:
     except Exception:
         pass
 
-EMIT_RE = re.compile(
-    r"\[kasidit-(log|pattern|memory|rule)\]\s+(.+?)(?=$|\n)",
-    re.MULTILINE,
-)
-
-KV_RE = re.compile(r"(\w+)=((?:\"[^\"]*\")|(?:\S+))")
-
-
+EMIT_RE = re.compile(r" {0,3}\[kasidit-(log|pattern|memory|rule)\][ \t]+(.+)")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
+KV_RE = re.compile(r'(\w+)=("[^"]*"|[^\s"`]+)(?:\s+|$)')
 NUMERIC_KEYS = {"turns", "tokens", "rounds", "n"}
 MODE_ALIAS = {"mode": "mode_used"}
+REQUIRED = {"memory": ("fact",), "rule": ("rule",), "pattern": ("name", "file", "note")}
+
+
+def markers(text):
+    fence = ""
+    for line in text.splitlines():
+        delimiter = FENCE.fullmatch(line)
+        if delimiter:
+            run, tail = delimiter.groups()
+            if not fence:
+                fence = run
+            elif run.startswith(fence) and not tail.strip():
+                fence = ""
+        elif not fence:
+            match = EMIT_RE.fullmatch(line)
+            if match:
+                yield match.groups()
 
 
 def parse_kv(body: str) -> dict:
     out = {}
-    for m in KV_RE.finditer(body):
-        k, v = m.group(1), m.group(2)
-        if v.startswith('"') and v.endswith('"'):
-            v = v[1:-1]
+    pos = 0
+    while pos < len(body):
+        match = KV_RE.match(body, pos)
+        if not match:
+            return {}
+        pos = match.end()
+        key, value = match.groups()
+        key = MODE_ALIAS.get(key, key)
+        if key in out or key in ("ts", "turn_key"):
+            return {}
+        if value.startswith('"'):
+            value = value[1:-1]
         else:
-            v = v.rstrip(".,;:")
-        if k in NUMERIC_KEYS:
+            value = value.rstrip(".,;:")
+        if not value.strip() or (value.startswith("<") and value.endswith(">")):
+            return {}
+        if key in NUMERIC_KEYS:
             try:
-                v = int(v)
+                value = int(value)
             except ValueError:
-                try:
-                    v = float(v)
-                except ValueError:
-                    pass
-        k = MODE_ALIAS.get(k, k)
-        out[k] = v
+                return {}
+        out[key] = value
     return out
 
 
-def append_jsonl(path: Path, record: dict) -> None:
+def append_jsonl(path: Path, record: dict) -> bool:
+    """Serialize retries across hook processes without rewriting existing history."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    record = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **record}
-    with path.open("a") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    with path.open("a+b") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        for previous in records(f):
+            previous.pop("ts", None)
+            if previous == record:
+                return False
+        # Preserve even a torn last line as a separate row.
+        if f.tell():
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) != b"\n":
+                f.write(b"\n")
+        row = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **record}
+        f.write((json.dumps(row, ensure_ascii=False) + "\n").encode())
+    return True
 
 
 _PROJECT_KASIDIT: Optional[Path] = None
@@ -143,22 +177,26 @@ def main():
     transcript_path = payload.get("transcript_path") or ""
     if not transcript_path or not Path(transcript_path).exists():
         return
-    text, _tool_events = load_current_turn(transcript_path)
+    text, _tool_events, prompt_id = read_turn(transcript_path)
     if "[kasidit-" not in text:
         return
 
     appended = 0
-    for m in EMIT_RE.finditer(text):
-        kind = m.group(1)
-        body = m.group(2).strip()
-        kv = parse_kv(body)
+    for kind, body in markers(text):
+        kv = parse_kv(body.strip())
         scope = kv.pop("scope", "global")
-        target = route_store(kind, scope)
-        try:
-            append_jsonl(target, kv)
-            appended += 1
-        except Exception:
+        if scope not in ("global", "project"):
             continue
+        if kind == "log":
+            if not valid_route(kv):
+                continue
+            turn = payload.get("turn_id") or prompt_id
+            if turn:
+                identity = json.dumps([payload.get("session_id"), turn])
+                kv["turn_key"] = hashlib.sha256(identity.encode()).hexdigest()
+        elif not all(kv.get(field) for field in REQUIRED[kind]):
+            continue
+        appended += append_jsonl(route_store(kind, scope), kv)
 
     if appended:
         print(f"[kasidit-record] +{appended} backend entries saved")

@@ -41,6 +41,12 @@ def load_current_turn(transcript_path: str) -> Tuple[str, List[dict]]:
     tool_events is a list of {"tool_name": str, "tool_input": dict} —
     same shape the rest of this codebase already expects.
     """
+    text, events, _ = read_turn(transcript_path)
+    return text, events
+
+
+def read_turn(transcript_path: str):
+    """Include the prompt UUID for hosts that omit a Stop turn_id."""
     path = Path(transcript_path)
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
 
@@ -81,4 +87,5 @@ def load_current_turn(transcript_path: str) -> Tuple[str, List[dict]]:
                     "tool_input": block.get("input") or {},
                 })
 
-    return "\n".join(text_parts), tool_events
+    prompt_id = entries[last_user_idx].get("uuid") if last_user_idx >= 0 else None
+    return "\n".join(text_parts), tool_events, prompt_id

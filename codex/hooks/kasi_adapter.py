@@ -1,4 +1,5 @@
 """Codex command hook. Reserve stdout for the event's JSON response."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,22 +8,37 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True  # Keep the installed runtime removable after use.
 sys.path.insert(0, str(ROOT))
 from kasi_transcript_adapter import project
 
 LOGGER = Path.home() / ".claude/hooks/kasi-log"
 
 
-def run(command, payload):
+def run(command, payload, env=None):
     try:
         result = subprocess.run(command, input=json.dumps(payload), text=True,
-                                capture_output=True, timeout=4)
+                                capture_output=True, timeout=4, env=env)
         if result.returncode == 0:
             return result.stdout.strip()
     except (OSError, subprocess.TimeoutExpired):
         pass
     print(f"Kasidit hook failed: {Path(command[0]).name}", file=sys.stderr)
     return ""
+
+
+def logger_env(cwd):
+    """Keep prompt history local to one checkout, separate from shared rules."""
+    if os.getenv("KASIDIT_NO_LOG") == "1" or not cwd or not Path(cwd).is_absolute():
+        return None
+    try:
+        directory = Path(cwd).resolve(strict=True)
+        root = next((p for p in (directory, *directory.parents) if (p / ".git").exists()), directory)
+    except (OSError, RuntimeError):
+        return None
+    key = hashlib.sha256(os.fsencode(root)).hexdigest()
+    center = Path(os.environ.get("KASIDIT_CENTER", Path.home() / ".claude/skills/kasidit/center"))
+    return dict(os.environ, KASIDIT_CENTER=str(center / "projects" / key))
 
 
 def shared(name, payload):
@@ -38,13 +54,14 @@ def context(event, *parts):
 
 def dispatch(payload):
     event = payload["hook_event_name"]
-    logging = os.getenv("KASIDIT_NO_LOG") != "1"
+    if event in ("SessionStart", "UserPromptSubmit"):
+        env = logger_env(payload.get("cwd"))
     if event == "SessionStart":
-        recent = run([str(LOGGER), "recent", "5"], {}) if logging else ""
+        recent = run([str(LOGGER), "recent", "5"], {}, env) if env else ""
         return context(event, shared("kasi-main.py", payload), recent)
     if event == "UserPromptSubmit":
-        if logging:
-            run([str(LOGGER), "prompt"], {k: payload.get(k, "") for k in ("prompt", "cwd", "session_id")})
+        if env:
+            run([str(LOGGER), "prompt"], {k: payload.get(k, "") for k in ("prompt", "cwd", "session_id")}, env)
         routed = shared("kasi-route.py", payload)
         # Let the upstream router decide when a structure review applies.
         if "[kasidit structure-sense]" in routed:
@@ -63,7 +80,7 @@ def dispatch(payload):
     with tempfile.TemporaryDirectory(prefix="kasidit_") as directory:
         path = Path(directory) / "turn.jsonl"
         with path.open("w", encoding="utf-8") as stream:
-            project(payload, stream)
+            available = project(payload, stream)
         current = dict(payload, transcript_path=str(path))
         if event == "PostToolUse":
             if not path.stat().st_size:
@@ -73,7 +90,7 @@ def dispatch(payload):
         decision = shared("kasi-main-check.py", current)
         if decision:
             return json.loads(decision)
-        warning = shared("kasi-verify.py", current)
+        warning = shared("kasi-verify.py", current) if available else ""
         shared("kasi-record.py", current)
         return {"systemMessage": warning} if warning else {}
 

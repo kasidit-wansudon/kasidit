@@ -16,41 +16,47 @@ INSTALLER = REPO / "plugins/kasidit/install-codex.sh"
 class CodexPort(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(prefix="kasidit test ")
-        cls.addClassCleanup(cls.tmp.cleanup)
-        cls.home = Path(cls.tmp.name)
-        cls.project = cls.home / "work"
-        cls.project.mkdir()
-        cls.codex = cls.home / ".codex"
-        cls.center = cls.home / ".claude/skills/kasidit/center"
-        cls.env = dict(os.environ, HOME=str(cls.home), CODEX_HOME=str(cls.codex),
+        cls.built = REPO / "tools/kasi_log/target/release/kasi-log"
+        if not cls.built.is_file():
+            tmp = tempfile.TemporaryDirectory()
+            cls.addClassCleanup(tmp.cleanup)
+            cls.built = Path(tmp.name) / "release/kasi-log"
+            subprocess.run(["cargo", "build", "--locked", "--release", "--target-dir", tmp.name],
+                           cwd=REPO / "tools/kasi_log", check=True)
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="kasidit test ")
+        self.addCleanup(self.tmp.cleanup)
+        self.home = Path(self.tmp.name)
+        self.project = self.home / "work"
+        self.project.mkdir()
+        self.codex = self.home / ".codex"
+        self.center = self.home / ".claude/skills/kasidit/center"
+        self.env = dict(os.environ, HOME=str(self.home), CODEX_HOME=str(self.codex),
                        CARGO_HOME=os.getenv("CARGO_HOME", str(Path.home() / ".cargo")),
                        RUSTUP_HOME=os.getenv("RUSTUP_HOME", str(Path.home() / ".rustup")))
         for name in ("KASIDIT_CENTER", "KASIDIT_PROJECT_DIR", "KASIDIT_NO_LOG"):
-            cls.env.pop(name, None)
-        cls.install("--dry-run")
-        assert not cls.codex.exists() and not cls.center.exists()
-        built = REPO / "tools/kasi_log/target/release/kasi-log"
-        if built.is_file():
-            binary = cls.home / ".claude/hooks/kasi-log"
-            binary.parent.mkdir(parents=True)
-            shutil.copy2(built, binary)
-        cls.codex.mkdir()
-        cls.config = cls.codex / "hooks.json"
-        cls.original = '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"true"}]}]}}'
-        cls.config.write_text(cls.original)
-        cls.install()
-        cls.hooks = json.loads(cls.config.read_text())["hooks"]
-        (cls.center / "main.md").write_text(
+            self.env.pop(name, None)
+        self.install("--dry-run")
+        assert not self.codex.exists() and not self.center.exists()
+        binary = self.home / ".claude/hooks/kasi-log"
+        binary.parent.mkdir(parents=True)
+        shutil.copy2(self.built, binary)
+        self.codex.mkdir()
+        self.config = self.codex / "hooks.json"
+        self.original = '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"true"}]}]}}'
+        self.config.write_text(self.original)
+        self.install()
+        self.hooks = json.loads(self.config.read_text())["hooks"]
+        (self.center / "main.md").write_text(
             "---\nreply_language: th\nonboarded: true\nstatus_every: 1\n---\n"
             "## Always\nKeep this rule\n## Context\nSession only\n")
-        local = cls.project / ".kasidit"
+        local = self.project / ".kasidit"
         local.mkdir()
         (local / "main.md").write_text("## Always\nProject note\n")
 
-    @classmethod
-    def install(cls, *args):
-        return subprocess.run(["bash", str(INSTALLER), *args], cwd=cls.project, env=cls.env,
+    def install(self, *args):
+        return subprocess.run(["bash", str(INSTALLER), *args], cwd=self.project, env=self.env,
                               capture_output=True, text=True, check=True).stdout
 
     def invoke(self, event, **kwargs):
@@ -112,18 +118,34 @@ class CodexPort(unittest.TestCase):
     def test_feedback(self):
         complaint = "ทำไมยังผิดอีกแล้ว"
         self.context("UserPromptSubmit", prompt=complaint)
-        record = json.loads((self.center / "feedback.jsonl").read_text().splitlines()[-1])
+        other = self.home / "other"
+        other.mkdir()
+        self.assertNotIn(complaint, self.context("SessionStart", cwd=str(other)))
+        self.assertNotIn(complaint, self.context("SessionStart", cwd=None))
+        self.assertFalse((self.center / "feedback.jsonl").exists())
+        feedback = next((self.center / "projects").glob("*/feedback.jsonl"))
+        record = json.loads(feedback.read_text().splitlines()[-1])
         self.assertEqual((record["text"], record["session"], record["cwd"]),
                          (complaint, "test", str(self.project)))
         startup = self.context("SessionStart", source="startup")
         self.assertIn("Session only", startup)
         self.assertIn(complaint, startup)
 
+    def test_checkout_feedback(self):
+        (self.project / ".git").mkdir()
+        child = self.project / "src"
+        child.mkdir()
+        complaint = "slow checkout example"
+        self.context("UserPromptSubmit", prompt=complaint, cwd=str(child))
+        self.assertIn(complaint, self.context("SessionStart"))
+        (child / ".git").write_text("gitdir: nested")
+        self.assertNotIn(complaint, self.context("SessionStart", cwd=str(child)))
+
     def test_logging_opt_out(self):
         previous = self.env
         self.env = dict(previous, KASIDIT_NO_LOG="1")
         self.context("UserPromptSubmit", prompt="ผิด no-log-check")
-        for entry in (self.center / "logs").glob("*.jsonl"):
+        for entry in self.center.rglob("*.jsonl"):
             self.assertNotIn("no-log-check", entry.read_text())
         self.assertNotIn("[kasidit feedback]", self.context("SessionStart", source="resume"))
 
@@ -144,7 +166,7 @@ class CodexPort(unittest.TestCase):
                 for data in [dict(type="task_started"),
                              dict(type="item_completed", item=dict(type="UserMessage", id="prompt")),
                              dict(type="item_completed", item=dict(type="CommandExecution", id="cmd",
-                                  command=["/bin/zsh", "-lc", "node --test " + turn], status="completed"))]:
+                                  command=["/bin/zsh", "-lc", "node --test " + turn], status="completed", exit_code=0))]:
                     data["turn_id"] = turn
                     stream.write(json.dumps(dict(type="event_msg", payload=data)) + "\n")
         kwargs = dict(transcript_path=str(path))
@@ -153,6 +175,101 @@ class CodexPort(unittest.TestCase):
         self.assertEqual(self.invoke("Stop", last_assistant_message="verified: node --test current", **kwargs), {})
         bad = self.invoke("Stop", last_assistant_message="verified: node --test old", **kwargs)
         self.assertIn("unbacked", bad["systemMessage"])
+
+    def test_markdown_and_invalid_markers(self):
+        sample = "[kasidit-log] kind=ui mode=lite turns=2 outcome=pass"
+        for msg in [f"```text\n{sample}\n```", f"~~~~\n{sample}\n~~~~", "> " + sample,
+                    f"`{sample}`", "    " + sample, sample.replace("2", "N"),
+                    sample.replace("lite", "<mode>"), sample.replace("pass", "bad")]:
+            self.invoke("Stop", last_assistant_message=msg)
+        self.assertFalse((self.center / "route-memory.jsonl").exists())
+
+    def test_corrupt_history(self):
+        ok = dict(kind="ui", mode_used="full", turns=3, outcome="pass")
+        history = self.center / "route-memory.jsonl"
+        history.write_text("\n".join(json.dumps(row) for row in
+                          [dict(ok, turns="N"), dict(ok, turns=True), dict(ok, mode_used=[]),
+                           [], None, dict(ok, turns=1e300), ok, ok, ok]) + "\n{broken\n")
+        original = history.read_bytes()
+        context = self.context("UserPromptSubmit", prompt="UI layout")
+        for expected in ("Keep this rule", "[kasidit ui-sense]", "history=3/3 avg_turns=3.0"):
+            self.assertIn(expected, context)
+        self.assertEqual(history.read_bytes(), original)
+
+    def test_duplicate_records(self):
+        msg = ('[kasidit-memory] fact="same fact"\n'
+               '[kasidit-pattern] name=test file=a note="same note"\n'
+               '[kasidit-rule] scope=project rule="same rule"\n'
+               '[kasidit-log] kind=ui mode=lite turns=2 outcome=pass\n')
+        for turn in ("current", "current", "next"):
+            self.invoke("Stop", turn_id=turn, last_assistant_message=msg * 2)
+        for f in (self.center / "memory.jsonl", self.center / "patterns.jsonl",
+                  self.project / ".kasidit/rules.jsonl"):
+            self.assertEqual(len(f.read_text().splitlines()), 1)
+        self.assertEqual(len((self.center / "route-memory.jsonl").read_text().splitlines()), 2)
+
+    def test_unavailable_transcript(self):
+        path = self.home / "broken.jsonl"
+        path.write_text('{"type":"event_msg","payload":null}\n{')
+        for source in (None, str(path), str(self.home / "missing")):
+            self.assertEqual(self.invoke("Stop", transcript_path=source,
+                                         last_assistant_message="verified: npm test"), {})
+        self.assertEqual(self.invoke("Stop", transcript_path=str(path),
+                                     last_assistant_message="你好")["decision"], "block")
+
+    def test_exact_command_and_outcome(self):
+        path = self.home / "turn.jsonl"
+        for cmd, claim, status, code, expected in [
+                ("node --test one.js", "node --test", "completed", 0, "unbacked"),
+                ("node --test", "node --test one.js", "completed", 0, "unbacked"),
+                ("echo npm test", "npm test", "completed", 0, "unbacked"),
+                ("npm test", "npm test", "failed", 0, "failed"),
+                ("npm test", "npm test", "completed", 2, "failed"),
+                ("npm test", "npm test", "completed", None, "unknown")]:
+            with self.subTest(cmd=cmd, claim=claim, code=code):
+                item = dict(type="CommandExecution", id="cmd", command=["zsh", "-lc", cmd],
+                            status=status, exit_code=code)
+                with path.open("w") as f:
+                    for data in [dict(type="task_started"), dict(type="item_completed", item=item)]:
+                        data["turn_id"] = "current"
+                        f.write(json.dumps(dict(type="event_msg", payload=data)) + "\n")
+                out = self.invoke("Stop", transcript_path=str(path), last_assistant_message=f"verified: `{claim}`")
+                self.assertIn(expected, out.get("systemMessage", ""))
+
+    def test_uninstall_linked_directory(self):
+        folder = self.codex / "hooks/kasidit/shared"
+        other = self.home / "user files"
+        folder.rename(other)
+        folder.symlink_to(other, target_is_directory=True)
+        before = self.config.read_bytes()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.install("--uninstall")
+        self.assertTrue((other / "kasi-record.py").is_file())
+        self.assertEqual(self.config.read_bytes(), before)
+
+    def test_uninstall(self):
+        self.invoke("SessionStart")
+        skill = self.home / ".agents/skills/kasidit"
+        local = skill / "references/commands.md"
+        local.write_text("user changes")
+        handlers = self.hooks["Stop"][-1]["hooks"]
+        custom = dict(type="command", command="echo kasi_adapter.py", statusMessage="Kasidit Stop")
+        handlers.append(custom)
+        self.config.write_text(json.dumps({"hooks": self.hooks, "other": True}))
+        before = self.config.read_bytes()
+        self.install("--uninstall", "--dry-run")
+        self.assertTrue((skill / "SKILL.md").exists())
+        self.assertEqual(self.config.read_bytes(), before)
+        self.install("--uninstall")
+        self.assertFalse((skill / "SKILL.md").exists())
+        self.assertFalse((self.codex / "hooks/kasidit").exists())
+        self.assertEqual(local.read_text(), "user changes")
+        self.assertEqual(json.loads(self.config.read_text()), {"other": True, "hooks": {
+            "Stop": [{"hooks": [{"type":"command","command":"true"}]}, {"hooks": [custom]}]}})
+        self.assertTrue(any(f.read_bytes() == before for f in (self.codex / "backups").rglob("hooks.json")))
+        self.assertTrue((self.center / "main.md").exists())
+        self.assertTrue((self.home / ".claude/hooks/kasi-log").exists())
+        self.assertNotIn("Backup", self.install("--uninstall"))
 
 
 if __name__ == "__main__":
