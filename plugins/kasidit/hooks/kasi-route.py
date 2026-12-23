@@ -71,6 +71,9 @@ BUILD_RE = re.compile(r"\b(build|create|scaffold|new (app|project|service|api|fe
                       r"|สร้าง|ทำแอป|ทำเว็บ|ทำระบบ|โครงสร้าง|ขึ้นโปรเจกต์", re.I)
 
 
+CHROME_RE = re.compile(r"\bchrome\b(?![\w-])|โครม(?!า)", re.I)
+
+
 def classify(msg: str) -> Tuple[str, str]:
     m = msg.lower()
     for kw, (kind, mode) in KEYWORDS.items():
@@ -136,6 +139,11 @@ def main():
         if os.path.exists(ck):
             print("[kasidit structure-sense]")
             print(open(ck, encoding="utf-8").read().strip())
+
+    # Plain `open -a` focuses a headless test Chrome and shows no window.
+    if "<task-notification>" not in msg and CHROME_RE.search(msg):
+        print("[kasidit chrome] to open Chrome, or when Claude in Chrome is not connected: "
+              "bash ~/.claude/skills/kasidit/scripts/kasi_chrome.sh [url] — never `open -a`, never kill Chrome.")
 
     # Pinned rules ride on every prompt, classified or not — they fade otherwise.
     cwd = payload.get("cwd")

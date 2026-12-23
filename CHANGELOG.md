@@ -4,6 +4,13 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.23.0] — 2026-12-23
+
+### Added
+
+- `/kasi-chrome [url]` and `kasi_chrome.sh`: open the user's real Chrome on macOS even when a headless test Chrome hides it. It never kills a process and confirms that a window appeared.
+- The router hook names the script whenever a prompt mentions Chrome.
+
 ## [0.22.1] — 2026-12-16
 
 ### Fixed

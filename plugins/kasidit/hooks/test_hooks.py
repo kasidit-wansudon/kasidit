@@ -115,6 +115,20 @@ def test_route_bug_keyword():
         cleanup()
 
 
+def test_route_chrome_hint():
+    center, cleanup = fresh_center()
+    try:
+        for prompt in ("open chrome", "เปิดโครมให้หน่อย", "fix chrome windows not open"):
+            _, out = run(center, "kasi-route.py", {"prompt": prompt})
+            assert_contains(f"route chrome hint on {prompt!r}", out, "kasi_chrome.sh")
+        for prompt in ("hello, how are you", "fix the chrome-extension manifest", "install chromium"):
+            _, out = run(center, "kasi-route.py", {"prompt": prompt})
+            if "kasi_chrome.sh" in out:
+                FAIL.append(f"FAIL [route chrome hint stays silent on {prompt!r}]")
+    finally:
+        cleanup()
+
+
 def test_route_unclassified_silent():
     center, cleanup = fresh_center()
     try:
