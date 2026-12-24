@@ -29,7 +29,7 @@ Only platforms with a **first-party, idempotent, single-command CLI deploy** are
    - Prod: show exact command + diff vs current prod state, require typed `confirm: deploy-prod` (not a plain yes).
    - Working tree dirty (uncommitted changes) → refuse to execute regardless of env; surface as plan-only instead, unless user explicitly overrides with `--allow-dirty`.
 6. Execute the single deploy command via shell. Capture stdout/stderr/exit code — do not summarize away a nonzero exit code.
-7. Report result. On failure: show the error, stop. Do **not** auto-retry, auto-rollback, or attempt a fix — that is a separate decision for the user (or a follow-up `/kasi-fix` / rollback runbook).
+7. Report result. On failure: show the error, stop. Do **not** auto-retry, auto-rollback, or attempt a fix — that is a separate decision for the user (or a rollback runbook).
 8. Append entry to `STATE/deploy_history.jsonl`:
    ```json
    {"ts":"2026-07-09T14:20:00Z","env":"staging","service":"kasion-site","platform":"cloudflare-pages","mode":"executed","command":"wrangler pages deploy dist","exit_code":0,"outcome":"success"}

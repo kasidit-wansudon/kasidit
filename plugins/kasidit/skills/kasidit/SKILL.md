@@ -77,7 +77,7 @@ If history shows a lighter mode succeeded for this kind, recommend the lighter m
 
 Router itself never writes code or reads source files beyond `.kasidit/` index files. On escalation, read the relevant reference file(s) below — do not assume their content, read them:
 
-- `/kasi-*` heavy commands (init, scaffold, docs, review, security, fix, ui, multi, cascade, team) → read `references/full.md` (Model Tier, Core Principles, Mission Counter, Domain Detection, Workflow, Communication Style, Examples, Anti-patterns, Project Init, User Commands, Philosophy, Version history).
+- `/kasi-*` heavy commands (init, scaffold, docs, review, security, ui, multi, cascade, team) → read `references/full.md` (Model Tier, Core Principles, Mission Counter, Domain Detection, Workflow, Communication Style, Examples, Anti-patterns, Project Init, User Commands, Philosophy, Version history).
 - Explicit `/kasi full` / `/kasi ultra` → `references/full.md` active for the session.
 - Multi-file refactor / audit / review → `references/full.md`.
 - Delegation to specialist agents, Team Mode, or fan-out → `references/agents.md` (Master Orchestrator Rule, Team Mode, Multi-Agent Orchestration, Multi-Agent Fan-Out).

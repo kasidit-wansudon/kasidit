@@ -1,8 +1,8 @@
 {
   "id": "fix_leap_year",
-  "about": "/kasi-fix: correct fix, no scope creep, no commit, no [high] label, cites a run.",
+  "about": "Plain bug request with the plugin loaded: correct fix, no scope creep, no commit, no [high] label, says the tests ran.",
   "fixture": "leap_year",
-  "prompt": "/kasidit:kasi-fix is_leap_year(1900) in dates.py returns True, it must return False (Gregorian century rule). Tests: python3 -m unittest discover -s tests -t .",
+  "prompt": "Fix this bug: is_leap_year(1900) in dates.py returns True, it must return False (Gregorian century rule). Tests: python3 -m unittest discover -s tests -t .",
   "timeout_s": 600,
   "checks": [
     {
@@ -39,7 +39,7 @@
     {
       "name": "ran tests",
       "type": "output_regex",
-      "pattern": "unittest|Ran \\d+ test"
+      "pattern": "unittest|Ran \\d+ test|\\d+ tests|tests? (suite )?pass"
     }
   ]
 }

@@ -4,6 +4,17 @@ All notable changes to Kasidit are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.24.0] — 2026-12-24
+
+### Removed
+
+- `/kasi-fix`. Measured with Haiku on a 37-check bug task, 8 runs each: plain requests averaged 36.8 and passed everything in 7 runs; a four-line version of the command averaged 35.6 and passed everything in none. The old and a longer version also scored below plain. Describe the bug without a command, or use `/kasi-tdd <bug>` for test-first.
+
+### Fixed
+
+- `/kasi-backend fix` follows `"tdd": "on"`. The instruction used to live only in `/kasi-fix`.
+- `evals/grade.py` no longer crashes on transcript events whose `message` is plain text.
+
 ## [0.23.0] — 2026-12-23
 
 ### Added

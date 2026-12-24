@@ -16,7 +16,7 @@ One behaviour at a time. Never batch several behaviours into one RED.
 2. **Run it and watch it fail.** Required, not optional.
    - It must fail for the *expected reason* (assertion / missing function), not a typo, import path or syntax error. If it fails for the wrong reason, fix the test and run again.
    - If it passes already: the behaviour exists or the test is wrong. Say which; do not write code.
-3. **GREEN — write the least code that makes it pass.** No extra branches "while I'm here" (Rule A–D still apply).
+3. **GREEN — write the least code that makes it pass.** No extra branches "while I'm here".
 4. **Run the test again** plus the neighbouring tests in that file/module. All green, or you are not done.
 5. **REFACTOR — optional, only while green.** Re-run after every refactor step.
 6. Next behaviour → back to 1.
@@ -61,4 +61,4 @@ Write one line: `TDD skipped: <reason>` — never skip silently.
 /kasi-tdd <task>    # run one task test-first without changing config
 ```
 
-When `tdd` is on, `/kasi-fix` and `/kasi-backend fix` start with the regression test (§ Bug fixes) and `test-writer` is dispatched for RED before the implementer edits source.
+When `tdd` is on, `/kasi-backend fix` starts with the regression test (§ Bug fixes) and `test-writer` is dispatched for RED before the implementer edits source.

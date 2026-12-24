@@ -74,6 +74,8 @@ Counter: <round>/<max>
 Next:    <propose>
 ```
 
+**Test-first (`fix`, optional):** if `.kasidit/config.json` has `"tdd": "on"`, load the Kasidit skill, read `references/tdd.md` from its base directory, write the regression test that reproduces the bug, run it and see it fail before you edit the source.
+
 **Output format (fix):**
 
 ```

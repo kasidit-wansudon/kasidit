@@ -50,7 +50,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 ### Head-to-head benchmark (v0.17, 2026-11)
 
-12 tasks (6 SWE-bench Lite + 6 SWE-bench Verified "1-4 hours"), scored with the official swebench Docker harness. Same prompt, same restricted permissions, each arm isolated from user config. Kasidit runs via `/kasi-fix`; [Superpowers](https://github.com/obra/superpowers) v7.0.2 self-activates via its hook.
+12 tasks (6 SWE-bench Lite + 6 SWE-bench Verified "1-4 hours"), scored with the official swebench Docker harness. Same prompt, same restricted permissions, each arm isolated from user config. Kasidit ran via `/kasi-fix` (since removed); [Superpowers](https://github.com/obra/superpowers) v7.0.2 self-activates via its hook.
 
 | Resolved | Haiku | Fable | **Total (24)** | Cost | $ / resolved |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 ## What you get
 
-- **29 slash commands** — `/kasi-review · security · fix · tdd · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · delegate · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main`
+- **29 slash commands** — `/kasi-review · security · tdd · ui · backend · graph · struc · devopt · deploy · review-deploy · diagram · delegate · acknowledge · knowledge-list · cascade · team · init · scaffold · docs · status · promote · pull · sync · search · multi · wiki-sync · main · chrome`
 - **Multi-model delegation (`/kasi-delegate`)** — Claude plans and reviews; GPT (Codex CLI) and Gemini (Antigravity CLI) execute, sandboxed. Global share settings (e.g. Claude 40 / GPT 30 / Gemini 30) with an `auto` strategy where Claude picks who does each sub-task — or skips delegation that round
 - **Optional test-first mode (`/kasi-tdd`)** — RED → GREEN → REFACTOR: a test must be seen failing before production code is touched; bug fixes start with a regression test. Off by default; `/kasi-tdd on` or `.kasidit/config.json` → `"tdd": "on"`
 - **Behaviour evals (`evals/`)** — runs real `claude -p` sessions on fixture projects and grades the transcript + files left behind (Rule 1 narrowing, no scope creep, no commit, no `[high]`, test seen red before source edit). `python3 evals/run_evals.py`
@@ -108,7 +108,7 @@ $S both image ./out prompt.txt dog            # same prompt to GPT + Gemini, com
 ## Quick taste
 
 ```
-> /kasi-fix the user export endpoint returns null on weekends
+> /kasi-backend fix the user export endpoint returns null on weekends
 
 [kasidit] kind=bug-fix mode=lite history=12/14 avg_turns=2.1
 

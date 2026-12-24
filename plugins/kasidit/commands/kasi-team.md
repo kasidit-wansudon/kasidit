@@ -106,7 +106,7 @@ Panel N is **not** dispatch N. Dispatch N follows `/kasi-multi` rules (2–10).
 
 ## Anti-patterns
 
-- ❌ Running `/kasi-team` on a one-line fix — overhead exceeds benefit. Use `/kasi-fix` or `/kasi-multi 2`.
+- ❌ Running `/kasi-team` on a one-line fix — overhead exceeds benefit. Just ask for the fix, or use `/kasi-multi 2`.
 - ❌ Skipping the decision gate and auto-picking Option 1 (unless `--fast` is explicit).
 - ❌ More than 1 refinement round without the user explicitly asking — the option-proliferation trap.
 - ❌ Spawning Opus-tier panel agents on every mission — Lead defaults to Sonnet; escalate only for multi-system.

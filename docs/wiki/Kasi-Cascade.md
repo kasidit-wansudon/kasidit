@@ -34,7 +34,7 @@ python orchestration/python/orchestrator.py "<mission>"
 
 ## When NOT to use
 
-- Single-file edit — use [[Kasi-Fix]].
+- Single-file edit — just ask for it.
 - One-line change.
 - Trivial task — cascade overhead outweighs savings.
 

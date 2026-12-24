@@ -109,7 +109,7 @@ with open(p, 'w') as f: json.dump(d, f, indent=2)
 
 1. Run `/kasi-init` (or `/kasi-scaffold`) on a new project to seed `.kasidit/`.
 2. Use `/kasi router|lite|full|ultra` to set framework intensity for the session — Claude Code's auto-classification is not running.
-3. Run `/kasi-fix`, `/kasi-review`, `/kasi-backend`, `/kasi-graph` etc. as documented.
+3. Run `/kasi-review`, `/kasi-backend`, `/kasi-graph` etc. as documented.
 4. The Master Orchestrator Rule + tier-aware behavior is enforced by `SKILL.md` (prompt-level convention), same as on Claude Code.
 
 ---

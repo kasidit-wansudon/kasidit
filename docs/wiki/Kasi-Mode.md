@@ -82,7 +82,6 @@ Users stay in router for day-to-day chat; framework loads only when the work nee
 | `/kasi-docs` | `full` | command completes |
 | `/kasi-review` | `full` | mission ends (runtime pass or Wave 2) |
 | `/kasi-security` | `ultra` | mission ends |
-| `/kasi-fix` | `full` | mission ends |
 | `/kasi-ui` | `full` | mission ends |
 | `/kasi-multi` / `/kasi-cascade` | `full` | command completes |
 | `/kasi-promote` / `/kasi-pull` / `/kasi-sync` | `lite` | command completes |
@@ -99,7 +98,7 @@ Users stay in router for day-to-day chat; framework loads only when the work nee
 
 When mode escalates to `full` or `ultra` (via heavy command or explicit `/kasi full|ultra`), the orchestrator spawns **minimum 2 specialist agents in parallel** by default. Never serial single-agent.
 
-- Applies to: `/kasi-review`, `/kasi-security`, `/kasi-fix`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`, any `full`/`ultra` mission.
+- Applies to: `/kasi-review`, `/kasi-security`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`, any `full`/`ultra` mission.
 - Does **not** apply to: router, lite, or explicit `/kasi-multi 1`.
 - **Session only** — not persisted. Next session follows config defaults.
 - User override per session: `/kasi parallel 1` (serial) or `/kasi parallel N` (force N).

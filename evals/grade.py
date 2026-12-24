@@ -33,7 +33,8 @@ def load_transcript(path):
             except json.JSONDecodeError:
                 continue
             kind = ev.get("type")
-            content = (ev.get("message") or {}).get("content") or []
+            message = ev.get("message")
+            content = (message.get("content") if isinstance(message, dict) else None) or []
             if isinstance(content, str):
                 content = []
             if kind == "assistant":

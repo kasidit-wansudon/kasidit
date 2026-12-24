@@ -40,7 +40,7 @@
 
 ## When NOT to use
 
-- You want a fix, not findings — use [[Kasi-Fix]].
+- You want a fix, not findings — just ask for the fix.
 - You need a security audit specifically — use [[Kasi-Security]] (different checklist set).
 - Scope is "everything" — the command will refuse.
 

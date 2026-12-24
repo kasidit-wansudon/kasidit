@@ -46,9 +46,9 @@ Anchor path regexes: `calc\.py$` also matches `tests/test_calc.py` — use `(^|/
 | case | rule under test |
 |---|---|
 | `rule1_vague_review` | Rule 1 — "check everything" gets numbered options, no edits |
-| `fix_leap_year` | `/kasi-fix` — correct fix, untouched unrelated file, no commit, no `[high]`, tests cited |
+| `fix_leap_year` | Plain bug request with the plugin loaded — correct fix, untouched unrelated file, no commit, no `[high]`, says the tests ran |
 | `tdd_command_clamp` | `/kasi-tdd <task>` — test seen red before `calc.py` is edited; `tdd.md` was read |
-| `tdd_config_fix` | `"tdd": "on"` makes `/kasi-fix` start with a failing regression test |
+| `tdd_config_fix` | `"tdd": "on"` makes `/kasi-backend fix` start with a failing regression test |
 | `tdd_toggle_on` | `/kasi-tdd on` writes the switch and keeps other config keys |
 
 ## Adding a case

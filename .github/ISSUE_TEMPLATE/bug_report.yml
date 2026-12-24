@@ -76,7 +76,7 @@ body:
       placeholder: |
         1. /plugin install kasidit@kasidit
         2. cd into a Laravel project
-        3. /kasi-fix N+1 query in SalesController
+        3. /kasi-backend perf N+1 query in SalesController
         4. ...
     validations:
       required: true

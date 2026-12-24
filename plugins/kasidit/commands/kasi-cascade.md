@@ -13,7 +13,7 @@ Launch Kasidit tier cascade for complex mission.
 **When NOT to use:**
 - Single-file edit
 - One-line fix
-- Trivial task (just use `/kasi-fix`)
+- Trivial task (just ask for it, no command needed)
 
 **Flow:**
 1. Opus decomposes mission into subtasks (plan phase)

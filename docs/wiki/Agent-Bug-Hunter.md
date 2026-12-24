@@ -62,6 +62,5 @@ Introduced in [[v0.9.1]].
 
 - [[Master-Orchestrator]]
 - [[Multi-Agent-Orchestration]]
-- [[Kasi-Fix]]
 - [[Agent-Test-Writer]]
 - [[Agent-Audit-Specialist]] — for `--focus=perf` after a fix exposes a bottleneck (deprecated `[[Agent-Perf-Profiler]]` stub still works)

@@ -117,7 +117,6 @@ Lists which commands read which STATE files:
 ```
 /kasi-backend audit  → STATE/functions.jsonl, modules.jsonl, routes.jsonl
 /kasi-backend perf   → STATE/functions.jsonl, routes.jsonl
-/kasi-fix            → STATE/functions.jsonl (impact check)
 /kasi-graph          → STATE/functions.jsonl (writes)
 /kasi-devopt         → STATE/config.json, routes.jsonl, deploy_history
 /kasi-review         → STATE/modules.jsonl, relations.jsonl

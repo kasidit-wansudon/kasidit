@@ -30,7 +30,7 @@ body:
     id: question
     attributes:
       label: Question
-      description: Be specific. "/kasi-fix on a Vue 3 single-file component falls into a loop after round 2 — what should I be doing differently?" beats "Kasidit is broken on Vue".
+      description: Be specific. "/kasi-ui on a Vue 3 single-file component falls into a loop after round 2 — what should I be doing differently?" beats "Kasidit is broken on Vue".
     validations:
       required: true
 

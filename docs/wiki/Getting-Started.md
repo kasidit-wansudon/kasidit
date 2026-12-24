@@ -28,7 +28,7 @@ The init flow asks **one Mode question** (v0.10) — pick `1` (router, default),
 /kasi save      # persist current Mode to .kasidit/config.json
 ```
 
-Heavy commands (`/kasi-review`, `/kasi-security`, `/kasi-fix`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`) auto-escalate to `full` for the duration of the mission, then revert. Casual chat stays in `router`.
+Heavy commands (`/kasi-review`, `/kasi-security`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`) auto-escalate to `full` for the duration of the mission, then revert. Casual chat stays in `router`.
 
 ## 2. State a mission
 
@@ -55,11 +55,7 @@ You will also see:
 
 ### Bug fix
 
-```
-/kasi-fix
-```
-
-Mandatory `git log --grep` and `git log -S` before any fix (Rule 2.6). Minimal-change fix with regression test.
+Just describe the bug, no command needed. In our benchmark a plain request fixed more causes than the old `/kasi-fix`. For test-first, use `/kasi-tdd <bug>`.
 
 ### Review / audit
 

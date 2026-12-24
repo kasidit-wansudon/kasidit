@@ -59,7 +59,7 @@ Panel N is **not** dispatch N — dispatch N follows `/kasi-multi` rules (2-10).
 
 ## When NOT to use
 
-- A one-line fix — overhead exceeds benefit. Use [[Kasi-Fix]] or `/kasi-multi 2`.
+- A one-line fix — overhead exceeds benefit. Just ask for the fix, or use `/kasi-multi 2`.
 - The approach is already known — use `/kasi-multi` or `sudo` to execute it directly.
 
 ## Tier behavior

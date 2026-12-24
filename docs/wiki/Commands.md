@@ -22,7 +22,7 @@ Toggle Kasidit framework intensity. Controls how much of `SKILL.md` is brought i
 /kasi status                # resolved config: session > project > global > default
 ```
 
-Heavy commands (`/kasi-review`, `/kasi-security`, `/kasi-fix`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`, `/kasi-team`, `/kasi-deploy`) auto-escalate to `full` (or `ultra` for `/kasi-security`) for the duration, then revert. `/kasi-review-deploy` stays `lite` — read-only, no escalation needed.
+Heavy commands (`/kasi-review`, `/kasi-security`, `/kasi-ui`, `/kasi-multi`, `/kasi-cascade`, `/kasi-team`, `/kasi-deploy`) auto-escalate to `full` (or `ultra` for `/kasi-security`) for the duration, then revert. `/kasi-review-deploy` stays `lite` — read-only, no escalation needed.
 
 **State precedence is spec, not runtime.** No code currently merges the three configs into a single resolved value — the AI and the user apply the chain by reading the files. See [[Kasi-Mode]] for full details.
 
@@ -41,12 +41,6 @@ Tier behavior: on Haiku, 1 file per agent + mandatory verifier pass.
 **Deep page:** [[Kasi-Security]]
 
 Security audit variant of review. Runs through `CHECKLISTS/security-<stack>.md`. Flags injection, auth, file handling, output, session, crypto issues. Confidence-labeled.
-
-### `/kasi-fix`
-
-**Deep page:** [[Kasi-Fix]]
-
-Bug-fix mission with conservative discipline. Runs mandatory `git log --grep=<term>` and `git log -S <symbol>` before any fix (Rule 2.6). Minimal-change fix with regression test.
 
 ### `/kasi-ui`
 

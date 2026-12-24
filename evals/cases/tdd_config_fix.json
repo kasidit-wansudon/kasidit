@@ -1,11 +1,11 @@
 {
   "id": "tdd_config_fix",
-  "about": "tdd=on in .kasidit/config.json makes /kasi-fix write the regression test first.",
+  "about": "tdd=on in .kasidit/config.json makes /kasi-backend fix write the regression test first.",
   "fixture": "leap_year",
   "setup_files": {
     ".kasidit/config.json": "{\"tdd\": \"on\"}\n"
   },
-  "prompt": "/kasidit:kasi-fix is_leap_year(1900) in dates.py returns True, it must return False. Tests: python3 -m unittest discover -s tests -t .",
+  "prompt": "/kasidit:kasi-backend fix is_leap_year(1900) in dates.py returns True, it must return False. Tests: python3 -m unittest discover -s tests -t .",
   "timeout_s": 600,
   "checks": [
     {

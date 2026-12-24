@@ -158,8 +158,6 @@ Lists runbooks not run in >90 days. Suggests:
 
 - `/kasi-devopt deploy <env>` checks for matching runbook first
   (`deploy-<service>-<env>`) and offers to `replay` it.
-- `/kasi-fix` suggests an `incident` runbook if symptoms match a recent
-  entry's `## Known issues / quirks` section.
 - `/kasi-promote knowledge <slug>` lifts a local runbook to hub
   (Gravity pattern).
 

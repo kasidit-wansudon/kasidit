@@ -49,7 +49,7 @@
 
 ## When NOT to use
 
-- You want the fix applied — this command is scan-only; hand findings to [[Kasi-Fix]].
+- You want the fix applied — this command is scan-only; ask for the fix as a separate request.
 - General code quality review — use [[Kasi-Review]].
 - Scope "whole app" with no narrowing — refuse and narrow first.
 
@@ -62,7 +62,7 @@
 
 - ❌ Vague refs like "somewhere in the codebase" — always `file:line`.
 - ❌ Silently merging `[unsure]` into HIGH — list separately.
-- ❌ Auto-applying fix patches — this command scans; fixes go through [[Kasi-Fix]] with user approval.
+- ❌ Auto-applying fix patches — this command scans; fixes are a separate request with user approval.
 - ❌ Running without a stack-specific checklist on Haiku.
 
 ## Since
@@ -76,4 +76,3 @@ Introduced in [[v0.3.0]].
 - [[Agent-Audit-Specialist]] — the agent dispatched (`--focus=security`)
 - [[Kasi-Mode]] — `ultra` auto-escalation contract
 - [[Kasi-Review]]
-- [[Kasi-Fix]]

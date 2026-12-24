@@ -75,4 +75,3 @@ Introduced in [[v0.2.0]].
 
 - [[Commands]] (aggregate)
 - [[UI-Override-Mode]]
-- [[Kasi-Fix]]

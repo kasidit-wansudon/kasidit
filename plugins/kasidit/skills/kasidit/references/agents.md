@@ -151,7 +151,7 @@ Activated by `/kasi-team`. Differs from `/kasi-multi` and `sudo` in one critical
 | Unsure of approach — want structured options before building | `/kasi-team` |
 | Know the approach — want fast parallel build | `/kasi-multi` or `sudo` |
 | Know the approach — complex cross-tier mission | `/kasi-cascade` |
-| One-file fix | `/kasi-fix` |
+| One-file fix or a bug | No command — just ask |
 
 Full spec — phases, briefs, examples, anti-patterns — in `commands/kasi-team.md`.
 
