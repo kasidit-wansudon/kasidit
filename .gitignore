@@ -30,3 +30,6 @@ build/
 
 # Plugin cache (if testing locally)
 .claude/plugins/cache/
+
+# secrets, tool output and system files
+__pycache__/
