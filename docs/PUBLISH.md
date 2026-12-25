@@ -73,7 +73,7 @@ git commit -m "feat: initial Kasidit v0.9.0 — Claude Design integration"
 Via gh CLI:
 
 ```bash
-gh repo create kasidit --public --description "Mindful AI coding framework. Works on any model tier." --homepage "https://kasidit.ai"
+gh repo create kasidit --public --description "Mindful AI coding framework. Works on any model tier." --homepage "https://kasi.kasion.dev"
 git remote add origin git@github.com:kasidit-wansudon/kasidit.git
 git branch -M main
 git push -u origin main
@@ -123,7 +123,7 @@ Fork and PR: `github.com/anthropics/claude-plugins-official`. Add an entry point
 
 Suggested launch sequence once the repo is public:
 
-1. **Landing page** at `kasidit.ai` — link to the repo.
+1. **Landing page** at `kasi.kasion.dev` — link to the repo.
 2. **Blog post** — "I tested SOTA tools on legacy PHP" (use honest 56-task numbers).
 3. **HN Show HN** — title: "Show HN: Kasidit — Mindful AI coding framework for any model tier".
 4. **Reddit r/ClaudeAI + r/LocalLLaMA + r/programming** — link to repo + blog.

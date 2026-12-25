@@ -20,7 +20,8 @@
 **Version History**
 
 - [[Version History]] — overview
-- [[v0.16.0]] — Deploy Split 🔥 **latest**
+- [Changelog](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md) — later versions
+- [[v0.16.0]] — Deploy Split
 - [[v0.15.0]] — Team Mode
 - [[v0.14.0]] — MAST-Evidence Dispatch Hardening
 - [[v0.13.0]] — thClaws (Consolidated) 🦞

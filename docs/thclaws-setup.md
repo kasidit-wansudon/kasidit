@@ -10,9 +10,9 @@ This guide is for thClaws users. For Claude Code, see the main [README](../READM
 
 | Component | Support |
 |---|---|
-| 21 slash commands (`/kasi-*`) | ✅ Full |
+| 29 slash commands (`/kasi-*`) | ✅ Full |
 | 8 specialist agents | ✅ Full |
-| 15 default checklists | ✅ Full |
+| 18 default checklists | ✅ Full |
 | Helper scripts (`build_graph`, `build_struc`) | ✅ Full |
 | `SKILL.md` + framework rules | ✅ Full |
 | Master Orchestrator + tier-aware rules | ✅ Full (prompt-level) |

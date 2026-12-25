@@ -27,6 +27,7 @@ Kasidit is a Claude Code plugin that makes AI coding grounded instead of halluci
 
 Deep per-release notes, in descending order:
 
+- Later versions: [CHANGELOG.md](https://github.com/kasidit-wansudon/kasidit/blob/main/CHANGELOG.md)
 - [[v0.16.0]] — **Deploy Split.** `/kasi-deploy` (real execute path — auto-runs on Cloudflare/Vercel/Netlify behind a typed prod confirm gate, plan-only fallback elsewhere) + `/kasi-review-deploy` (strict read-only preflight, any tier). Supersedes `/kasi-devopt deploy`. 23 → 25 commands.
 - [[v0.15.0]] — **Team Mode.** `/kasi-team` — HYBRID panel brainstorm + mandatory user decision gate + parallel dispatch + QA synthesis. `sudo` now defaults to N=6.
 - [[v0.14.0]] — **MAST-Evidence Dispatch Hardening.** `DONE WHEN:` field, `PRIOR CONTEXT` COMPLETED/OPEN split with agent attribution, per-agent tier column (Haiku for read-only research), Refinement Counter against the "coherence trap."

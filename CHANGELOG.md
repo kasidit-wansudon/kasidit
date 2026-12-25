@@ -482,13 +482,13 @@ Patch release. Fixed `install-thclaws.sh` missing copy of SKILL.md / commands / 
 ### Fixed
 - Anti-patterns list expanded with 3 Claude Design-specific items.
 
-## [0.8.0] — 2026-04-15
+## 0.8.0 — 2026-04-15
 
 ### Added
 - **Tier Cascade orchestration** — Opus plans, Sonnet works, Haiku greps.
 - **Local embedding layer** — sentence-transformers scoped to `.kasidit/knowledge/`.
 
-## [0.7.4] — 2026-04-10
+## 0.7.4 — 2026-04-10
 
 ### Added
 - **Rule 2.3** — no fake metrics. Banned "analytical / theoretical / expected / projected" labels. Must measure before claiming numbers.
@@ -501,7 +501,7 @@ Patch release. Fixed `install-thclaws.sh` missing copy of SKILL.md / commands / 
 - 15 curated tasks: PASS 53% (8/15), valid 100% (15/15), 0 FAIL.
 - 7 curated Opus tasks: PASS 86% (6/7), valid 100%.
 
-## [0.3.0] — 2026-03-XX
+## 0.3.0 — 2026-03-XX
 
 ### Added
 - **Model tier adaptation** — Haiku / Sonnet / Opus rules.
@@ -514,12 +514,12 @@ Patch release. Fixed `install-thclaws.sh` missing copy of SKILL.md / commands / 
 - **CSS width audit protocol** — grep-before-fix for UI.
 - **Review Mode** — checklist-driven audit flow.
 
-## [0.2.1] — 2026-02-XX
+## 0.2.1 — 2026-02-XX
 
 ### Added
 - **Documentation retrieval protocol** — trust hierarchy, version matching, knowledge caching at `.kasidit/knowledge/<stack>-<version>-<topic>.md`.
 
-## [0.2.0] — 2026-02-XX
+## 0.2.0 — 2026-02-XX
 
 ### Added
 - **UI Override Mode** — scoped class + `!important`, cache-aware, one-change-per-round.
@@ -527,7 +527,7 @@ Patch release. Fixed `install-thclaws.sh` missing copy of SKILL.md / commands / 
 - **Domain detection** — backend / UI / review routing.
 - **Override-first strategy** — for legacy CSS, override beats audit.
 
-## [0.1.0] — 2026-01-XX
+## 0.1.0 — 2026-01-XX
 
 ### Added
 - **Core principles** — mission-driven, minimal, design-before-code, docs-first, env-check, step-by-step, focused, terse, runtime-judged, data-before-UI.
@@ -546,9 +546,3 @@ Patch release. Fixed `install-thclaws.sh` missing copy of SKILL.md / commands / 
 [0.9.2]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.9.2
 [0.9.1]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.9.1
 [0.9.0]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.9.0
-[0.8.0]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.8.0
-[0.7.4]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.7.4
-[0.3.0]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.3.0
-[0.2.1]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.2.1
-[0.2.0]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.2.0
-[0.1.0]: https://github.com/kasidit-wansudon/kasidit/releases/tag/v0.1.0

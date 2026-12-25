@@ -364,7 +364,7 @@ printf 'stamps          %s, %s\n' "$STAMP_SYNC" "$STAMP_UPD"
 printf '\n'
 printf 'NOTE: Kasidit on thClaws runs in degraded mode — kasi-route.py + kasi-log.sh\n'
 printf '      have no thClaws hook equivalent (no UserPromptSubmit event). The framework\n'
-printf '      still applies via SKILL.md + 21 commands + 8 agents + 15 checklists.\n'
+printf '      still applies via SKILL.md + 29 commands + 8 agents + 18 checklists.\n'
 printf '      For full runtime enforcement, use Claude Code.\n'
 printf '\n'
 printf 'Next: launch thClaws, run /help to see Kasidit commands.\n'

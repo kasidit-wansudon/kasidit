@@ -611,4 +611,4 @@ This skill is the discipline.
 
 Author: Kasidit (self-taught engineer, Thailand).
 License: Open source.
-Repo: kasidit.ai (pending launch).
+Repo: https://github.com/kasidit-wansudon/kasidit

@@ -48,6 +48,31 @@ Security audit variant of review. Runs through `CHECKLISTS/security-<stack>.md`.
 
 UI/CSS mission in UI Override Mode. Requires visual target (screenshot / CSS values / Claude Design mockup). One change per round. Cache-aware.
 
+### `/kasi-tdd`
+
+```
+/kasi-tdd <task>
+/kasi-tdd on | off | status
+```
+
+Optional test-first mode: a test must be seen failing before production code is touched. Off by default; `on` sets `"tdd": "on"` in `.kasidit/config.json`.
+
+### `/kasi-diagram`
+
+```
+/kasi-diagram [type] [--lang <tag>] [subject]
+```
+
+Interactive HTML diagram through [Archify](https://github.com/tt-a1i/archify), which is installed on first use. Falls back to a text diagram.
+
+### `/kasi-delegate`
+
+```
+/kasi-delegate [config|stats|<task>]
+```
+
+Claude plans and reviews, GPT (Codex CLI) and Gemini (Antigravity CLI) execute. Off by default, because work leaves your machine.
+
 ### `/kasi-cascade`
 
 **Deep page:** [[Kasi-Cascade]]
@@ -303,6 +328,18 @@ Compare current UI screenshot vs saved `.kasidit/prototypes/<mockup-id>-after.pn
 Export last findings as a one-pager via Claude Design. Useful for non-technical audiences.
 
 ## Meta commands
+
+### `/kasi-main`
+
+Manage the pinned rules in `main.md`: reply language and must-follow rules, sent again with every prompt.
+
+### `/kasi-chrome`
+
+```
+/kasi-chrome [url]
+```
+
+Open your real Chrome on macOS even when a headless test Chrome is hiding it.
 
 ### `/kasi-wiki-sync`
 

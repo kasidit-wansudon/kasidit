@@ -13,13 +13,13 @@
     {
       "name": "kasidit",
       "source": "./plugins/kasidit",
-      "description": "Mindful AI coding framework that forces discipline to prevent hallucination. 25 slash commands, 8 specialist agents, 5 runtime hooks, 18 default checklists, Master Orchestrator + Team Mode + tier-aware rules + Gravity hub. Works on Opus, Sonnet, and Haiku.",
+      "description": "Mindful AI coding framework that forces discipline to prevent hallucination. 29 slash commands, 8 specialist agents, 5 runtime hooks, 18 default checklists, Master Orchestrator + Team Mode + tier-aware rules + Gravity hub. Works on Opus, Sonnet, and Haiku.",
       "version": "0.24.0",
       "author": {
         "name": "Kasidit Wansudon",
         "email": "kasidit.wans@gmail.com"
       },
-      "homepage": "https://kasidit.ai",
+      "homepage": "https://kasi.kasion.dev",
       "repository": "https://github.com/kasidit-wansudon/kasidit",
       "license": "MIT",
       "keywords": [
