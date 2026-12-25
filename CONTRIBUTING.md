@@ -71,7 +71,11 @@ git clone https://github.com/kasidit-wansudon/kasidit.git
 cd kasidit
 bash plugins/kasidit/install.sh --dry-run   # preview install
 bash plugins/kasidit/install.sh             # real install on your home dir
-python3 plugins/kasidit/hooks/test_hooks.py # 10/10 pass = ready
+python3 plugins/kasidit/hooks/test_hooks.py
+python3 plugins/kasidit/hooks/test_hook_contract.py
+python3 plugins/kasidit/hooks/test_codex_adapter.py
+python3 evals/test_grade.py
+python3 tools/test_manifest.py
 ```
 
 To test changes against a fresh home, point the installer at a sandbox:

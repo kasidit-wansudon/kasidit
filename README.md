@@ -32,7 +32,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 | AI claims `[high]` confidence | trusts it | **runtime hook downgrades it** if no Read/Bash call matches |
 | Master agent spawns helpers, then edits files itself | nobody notices | **hook flags master-orchestrator violation** |
 | Runs the same on Haiku as on Opus | "Haiku is too small" | **tier-aware rules — Haiku gets MORE scaffolding, not less** |
-| Convention-only rules | model decides to ignore them | **8 runtime-enforced hooks** + 16 prompt-level rules |
+| Convention-only rules | model decides to ignore them | **8 runtime-enforced hooks** + 11 prompt-level rules |
 | Your rules (reply language, style) fade after a long session or compact | AI drifts back to defaults | **`main.md` pinned rules** — re-sent every prompt, reply language checked before the turn ends |
 | Knowledge resets every session | one-shot prompts | **Gravity hub** persists patterns / runbooks / route-memory across projects |
 | One audit = one whole-repo grep | slow + noisy | **subgraph extraction** — scope to 10 functions, not 1000 |
@@ -46,7 +46,7 @@ The fix is not a bigger model. The fix is **scaffolding**: checklists, confidenc
 
 - **87.5% valid fix rate on a SWE-bench Lite sample** (56/300 tasks, strict PASS 60.7%, v0.7.4)
 - Production-tested on a **288K-line legacy PHP codebase**
-- 8 runtime hooks. 29 slash commands. 8 specialist agents. 18 default checklists. 11 core rules — all enforced, not aspirational.
+- 8 runtime hooks. 29 slash commands. 8 specialist agents. 18 default checklists. 11 core rules. The hooks are enforced by the harness, the rules are instructions to the model.
 
 ### Head-to-head benchmark (v0.17, 2026-11)
 
@@ -215,7 +215,7 @@ cd kasidit
 bash plugins/kasidit/install-thclaws.sh
 ```
 
-~85% feature parity (4/5 hooks adapted to thClaws events; full SKILL.md + 25 commands + 8 agents + 18 checklists). See [docs/thclaws-setup.md](./docs/thclaws-setup.md) for hook event mapping and limitations.
+~85% feature parity (4/5 hooks adapted to thClaws events; full SKILL.md + 29 commands + 8 agents + 18 checklists). See [docs/thclaws-setup.md](./docs/thclaws-setup.md) for hook event mapping and limitations.
 
 ## Update Claude Code
 
@@ -241,9 +241,21 @@ Then re-run `bash plugins/kasidit/install.sh` (idempotent — safe to run again)
 
 ## Claude Code enforcement
 
-The 11 core rules and Master Orchestrator are **prompt-level conventions** — the AI self-applies them. The 8 runtime hooks (`kasi-route.py`, `kasi-verify.py`, `kasi-record.py`, `kasi-update-check.sh`, `kasi-drift-check.sh`, `kasi-main.py`, `kasi-main-check.py`) are **harness-enforced** and run regardless of what the model decides.
+The 11 core rules and Master Orchestrator are **prompt-level conventions** — the AI self-applies them. The 8 runtime hooks (`kasi-route.py`, `kasi-verify.py`, `kasi-record.py`, `kasi-update-check.sh`, `kasi-drift-check.sh`, `kasi-main.py`, `kasi-main-check.py`, `kasi-status-nudge.py`) are **harness-enforced** and run regardless of what the model decides.
 
 `kasi-verify.py` and `kasi-record.py` run on the `Stop` event only — that's the only hook that carries `transcript_path`, which both hooks read to reconstruct the turn's assistant text and tool calls. (Prior to 2026-08-02, `kasi-verify.py` was also wired to `PostToolUse`, where it silently did nothing — that event never carries assistant text. Fixed; see `plugins/kasidit/hooks/test_hook_contract.py` for tests against the real payload shape, not an assumed one.) `kasi-verify.py` catches unverified `[unverified]`-worthy claims made without a matching tool call and flags master-orchestrator violations.
+
+## Tests
+
+```bash
+python3 plugins/kasidit/hooks/test_hooks.py
+python3 plugins/kasidit/hooks/test_hook_contract.py
+python3 plugins/kasidit/hooks/test_codex_adapter.py
+python3 evals/test_grade.py
+python3 tools/test_manifest.py
+```
+
+The evals in `evals/` are separate: they start real, paid `claude -p` sessions.
 
 ## License
 
